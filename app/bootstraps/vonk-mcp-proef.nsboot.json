@@ -1,0 +1,34 @@
+{
+  "nsboot": 1,
+  "name": "Vonk · MCP-verbinding controleren",
+  "project": {
+    "preset": "static-html"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "touch PROJECT.md"
+    }
+  },
+  "mcp": {
+    "vonk": [
+      "projectbrief"
+    ]
+  },
+  "goal": "Vraag met mcp_list de toegestane tool van server vonk op. Gebruik mcp_call met server vonk, tool projectbrief en lege arguments. Maak een Nederlandstalige statische projectbrief in index.html op basis van het ontvangen resultaat. Benoem de gebruikersstappen en de afspraak over herladen. Meld een verbindingsfout als de server niet bereikbaar is.",
+  "agent": {
+    "hours": 1,
+    "cycles": 4
+  },
+  "sessions": [
+    {
+      "name": "Projectbrief uit MCP",
+      "goal": "Lees de projectbrief via MCP en toon deze in de browserpreview.",
+      "criteria": [
+        "file index.html",
+        "qa",
+        "route /",
+        "model: De gepresenteerde briefing komt overeen met het ontvangen antwoord van projectbrief."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "build": [
+    {
+      "name": "Bedrijfswebsite",
+      "tag": "HTML · CSS",
+      "preset": "static-html",
+      "goal": "Maak een toegankelijke website voor een lokale onderneming. Bezoekers zien meteen wat het bedrijf doet en hoe ze contact opnemen.",
+      "stages": [
+        {
+          "name": "Aanbod en navigatie",
+          "goal": "Maak index.html met een heldere introductie, drie diensten en navigeerbare secties. Gebruik lokale stijlen.",
+          "criteria": [
+            "qa",
+            "route /",
+            "dom / :: main h1",
+            "dom / :: nav a"
+          ],
+          "approval": true
+        },
+        {
+          "name": "Contact en mobiele weergave",
+          "goal": "Voeg een contactsectie met e-maillink toe. Controleer toetsenbordbediening en smalle schermen.",
+          "criteria": [
+            "qa",
+            "dom / :: a[href^=\"mailto:\"]",
+            "model: De navigatie is met het toetsenbord bereikbaar en de tekst blijft leesbaar op mobiel."
+          ],
+          "approval": true
+        }
+      ],
+      "version": 1,
+      "mode": "build"
+    },
+    {
+      "name": "Webapp",
+      "tag": "JavaScript",
+      "preset": "static-html",
+      "goal": "Bouw een persoonlijke takenplanner die zonder account in de browser werkt en taken lokaal bewaart.",
+      "stages": [
+        {
+          "name": "Taken beheren",
+          "goal": "Maak een formulier en takenlijst. Ondersteun toevoegen, afvinken en verwijderen. Weiger lege invoer.",
+          "criteria": [
+            "qa",
+            "dom / :: form input",
+            "dom / :: form button",
+            "model: Een taak kan worden toegevoegd, afgevinkt en verwijderd."
+          ],
+          "approval": true
+        },
+        {
+          "name": "Bewaren en filteren",
+          "goal": "Bewaar taken in localStorage. Toon open en afgeronde taken met een filter en teller.",
+          "criteria": [
+            "qa",
+            "model: Na herladen blijven taken en hun status behouden. De teller klopt bij elk filter."
+          ],
+          "approval": true
+        }
+      ],
+      "version": 1,
+      "mode": "build"
+    },
+    {
+      "name": "Browsergame",
+      "tag": "Canvas",
+      "preset": "static-html",
+      "goal": "Bouw een eigen 2D-verzamelspel waarin de speler binnen een minuut zoveel mogelijk lichtpunten verzamelt.",
+      "stages": [
+        {
+          "name": "Speelbare ronde",
+          "goal": "Maak een canvas met een begrensd speelveld, speler, verzamelobjecten en score. Maak toetsenbordbediening mogelijk.",
+          "criteria": [
+            "qa",
+            "dom / :: canvas",
+            "model: Bij aanraking telt elk punt precies eenmaal mee en verschijnt een nieuw punt."
+          ],
+          "approval": true
+        },
+        {
+          "name": "Tijd en herstart",
+          "goal": "Voeg een timer, aanraakbediening, eindscore en herstartknop toe.",
+          "criteria": [
+            "qa",
+            "dom / :: button",
+            "model: Na een minuut stopt de ronde en opnieuw starten zet tijd en score terug."
+          ],
+          "approval": true
+        }
+      ],
+      "version": 1,
+      "mode": "build"
+    },
+    {
+      "name": "API",
+      "tag": "Node.js",
+      "preset": "node-app",
+      "goal": "Maak een kleine JSON-dienst voor een lokale notitie-app met Node.js. Documenteer het contract en gebruik het serverprofiel voor de poort.",
+      "stages": [
+        {
+          "name": "Notities lezen",
+          "goal": "Maak een startscript, een statusroute op / en GET /notes met een JSON-lijst. Voeg integratietests toe.",
+          "criteria": [
+            "qa",
+            "test",
+            "http GET /notes 200"
+          ],
+          "approval": true
+        },
+        {
+          "name": "Invoer valideren",
+          "goal": "Implementeer POST /notes met invoercontrole. Beschrijf verzoeken en foutantwoorden in README.md.",
+          "criteria": [
+            "qa",
+            "test",
+            "contains README.md :: POST /notes",
+            "model: Ongeldige invoer geeft een 400-respons zonder de lijst te wijzigen."
+          ],
+          "approval": true
+        }
+      ],
+      "version": 1,
+      "mode": "build"
+    },
+    {
+      "name": "Commandoregeltool",
+      "tag": "Python",
+      "preset": "python",
+      "goal": "Maak een Python-tool die lokale CSV-bestanden samenvat zonder de invoer te veranderen.",
+      "stages": [
+        {
+          "name": "CSV lezen",
+          "goal": "Lees kolommen en tel gegevensrijen. Voeg tests toe voor lege bestanden en velden met komma’s.",
+          "criteria": [
+            "qa",
+            "test",
+            "model: Een geldige kopregel wordt niet als gegevensrij geteld."
+          ],
+          "approval": true
+        },
+        {
+          "name": "Gebruik en foutmeldingen",
+          "goal": "Maak een CLI met --help, een bestandsargument en begrijpelijke meldingen. Documenteer voorbeeldgebruik.",
+          "criteria": [
+            "qa",
+            "test",
+            "contains README.md :: --help",
+            "model: Een ontbrekend invoerbestand geeft een foutcode en laat de bron intact."
+          ],
+          "approval": true
+        }
+      ],
+      "version": 1,
+      "mode": "build"
+    },
+    {
+      "name": "Bibliotheek",
+      "tag": "Node.js",
+      "preset": "node-lib",
+      "goal": "Maak een herbruikbare JavaScript-bibliotheek voor het filteren en sorteren van lijsten met objecten.",
+      "stages": [
+        {
+          "name": "Publieke functies",
+          "goal": "Exporteer filteren en stabiel sorteren. Gebruik node:test en een npm-testscript. Test lege en dubbele waarden.",
+          "criteria": [
+            "qa",
+            "test",
+            "model: De functies wijzigen de invoerlijst niet."
+          ],
+          "approval": true
+        },
+        {
+          "name": "Voorbeelden en randgevallen",
+          "goal": "Documenteer de exports in README.md en test het voorbeeld en ontbrekende velden.",
+          "criteria": [
+            "qa",
+            "test",
+            "contains README.md :: import",
+            "model: Het gedocumenteerde voorbeeld gebruikt de publieke exports."
+          ],
+          "approval": true
+        }
+      ],
+      "version": 1,
+      "mode": "build"
+    }
+  ],
+  "analyse": [
+    {
+      "name": "Projectoverzicht",
+      "tag": "Oriëntatie",
+      "goal": "Beschrijf de onderdelen, hun samenhang en de lokale startprocedure. Stel haalbare vervolgsessies voor.",
+      "stages": [
+        {
+          "name": "Projectoverzicht",
+          "goal": "Beschrijf de onderdelen, hun samenhang en de lokale startprocedure. Stel haalbare vervolgsessies voor. Schrijf uitsluitend PROJECTANALYSE.md in de werkkopie. Laat broncode en tests intact en neem geen geheimen over. Gebruik de koppen Architectuur, Werking, Controles, Vervolg. Geef bij elke conclusie bestandspaden en vermeld wat onzeker blijft.",
+          "criteria": [
+            "contains PROJECTANALYSE.md :: Architectuur",
+            "contains PROJECTANALYSE.md :: Werking",
+            "contains PROJECTANALYSE.md :: Controles",
+            "contains PROJECTANALYSE.md :: Vervolg",
+            "model: De uitleg koppelt de hoofdonderdelen aan concrete bestanden en vermeldt onzekerheden."
+          ],
+          "approval": false
+        }
+      ],
+      "version": 1,
+      "mode": "analyse"
+    },
+    {
+      "name": "Werking reconstrueren",
+      "tag": "Reverse engineering",
+      "goal": "Volg één centrale gebruikersactie vanaf de invoer door de code tot het zichtbare resultaat. Beschrijf vertakkingen en foutafhandeling.",
+      "stages": [
+        {
+          "name": "Werking reconstrueren",
+          "goal": "Volg één centrale gebruikersactie vanaf de invoer door de code tot het zichtbare resultaat. Beschrijf vertakkingen en foutafhandeling. Schrijf uitsluitend PROJECTANALYSE.md in de werkkopie. Laat broncode en tests intact en neem geen geheimen over. Gebruik de koppen Invoer, Aanroepketen, Uitvoer, Foutpaden. Geef bij elke conclusie bestandspaden en vermeld wat onzeker blijft.",
+          "criteria": [
+            "contains PROJECTANALYSE.md :: Invoer",
+            "contains PROJECTANALYSE.md :: Aanroepketen",
+            "contains PROJECTANALYSE.md :: Uitvoer",
+            "contains PROJECTANALYSE.md :: Foutpaden",
+            "model: De stappen zijn herleidbaar tot bestaande functies en bestanden. Aannames zijn gemarkeerd."
+          ],
+          "approval": false
+        }
+      ],
+      "version": 1,
+      "mode": "analyse"
+    },
+    {
+      "name": "Architectuur",
+      "tag": "Modules",
+      "goal": "Breng modulegrenzen, entrypoints, externe afhankelijkheden en gegevensopslag in kaart. Teken de samenhang in een Mermaid-diagram.",
+      "stages": [
+        {
+          "name": "Architectuur",
+          "goal": "Breng modulegrenzen, entrypoints, externe afhankelijkheden en gegevensopslag in kaart. Teken de samenhang in een Mermaid-diagram. Schrijf uitsluitend PROJECTANALYSE.md in de werkkopie. Laat broncode en tests intact en neem geen geheimen over. Gebruik de koppen Modules, Afhankelijkheden, Opslag, Diagram. Geef bij elke conclusie bestandspaden en vermeld wat onzeker blijft.",
+          "criteria": [
+            "contains PROJECTANALYSE.md :: Modules",
+            "contains PROJECTANALYSE.md :: Afhankelijkheden",
+            "contains PROJECTANALYSE.md :: Opslag",
+            "contains PROJECTANALYSE.md :: Diagram",
+            "model: Het diagram past bij de imports en onderscheidt interne van externe onderdelen."
+          ],
+          "approval": false
+        }
+      ],
+      "version": 1,
+      "mode": "analyse"
+    },
+    {
+      "name": "Tests en kwaliteit",
+      "tag": "Nulmeting",
+      "goal": "Koppel bestaande tests aan gebruikersfuncties. Leg ontbrekende dekking vast en maak onderscheid tussen uitgevoerde en ongeteste scenario’s.",
+      "stages": [
+        {
+          "name": "Tests en kwaliteit",
+          "goal": "Koppel bestaande tests aan gebruikersfuncties. Leg ontbrekende dekking vast en maak onderscheid tussen uitgevoerde en ongeteste scenario’s. Schrijf uitsluitend PROJECTANALYSE.md in de werkkopie. Laat broncode en tests intact en neem geen geheimen over. Gebruik de koppen Testinventaris, Dekking, Resultaten, Prioriteiten. Geef bij elke conclusie bestandspaden en vermeld wat onzeker blijft.",
+          "criteria": [
+            "contains PROJECTANALYSE.md :: Testinventaris",
+            "contains PROJECTANALYSE.md :: Dekking",
+            "contains PROJECTANALYSE.md :: Resultaten",
+            "contains PROJECTANALYSE.md :: Prioriteiten",
+            "model: Elk testresultaat heeft bewijs. Niet uitgevoerde tests worden apart genoemd."
+          ],
+          "approval": false
+        }
+      ],
+      "version": 1,
+      "mode": "analyse"
+    },
+    {
+      "name": "Beveiligingscontroles",
+      "tag": "Testdekking",
+      "goal": "Inventariseer de bestaande beveiligingstests voor toegangsrechten, invoercontrole en gegevensbescherming. Gebruik alleen lokale documentatie en testcode.",
+      "stages": [
+        {
+          "name": "Beveiligingscontroles",
+          "goal": "Inventariseer de bestaande beveiligingstests voor toegangsrechten, invoercontrole en gegevensbescherming. Gebruik alleen lokale documentatie en testcode. Schrijf uitsluitend PROJECTANALYSE.md in de werkkopie. Laat broncode en tests intact en neem geen geheimen over. Gebruik de koppen Toegangsrechten, Invoercontrole, Gegevensbescherming, Testplan. Geef bij elke conclusie bestandspaden en vermeld wat onzeker blijft.",
+          "criteria": [
+            "contains PROJECTANALYSE.md :: Toegangsrechten",
+            "contains PROJECTANALYSE.md :: Invoercontrole",
+            "contains PROJECTANALYSE.md :: Gegevensbescherming",
+            "contains PROJECTANALYSE.md :: Testplan",
+            "model: Het rapport verwijst naar bestaande tests en geeft aan welke controles nog niet gedocumenteerd zijn."
+          ],
+          "approval": false
+        }
+      ],
+      "version": 1,
+      "mode": "analyse"
+    },
+    {
+      "name": "Verbeterplan",
+      "tag": "Vervolg",
+      "goal": "Maak een geprioriteerd plan voor onderhoud. Onderbouw knelpunten met projectbestanden en splits het werk in kleine onafhankelijke sessies.",
+      "stages": [
+        {
+          "name": "Verbeterplan",
+          "goal": "Maak een geprioriteerd plan voor onderhoud. Onderbouw knelpunten met projectbestanden en splits het werk in kleine onafhankelijke sessies. Schrijf uitsluitend PROJECTANALYSE.md in de werkkopie. Laat broncode en tests intact en neem geen geheimen over. Gebruik de koppen Bevindingen, Prioriteiten, Sessies, Acceptatiecriteria. Geef bij elke conclusie bestandspaden en vermeld wat onzeker blijft.",
+          "criteria": [
+            "contains PROJECTANALYSE.md :: Bevindingen",
+            "contains PROJECTANALYSE.md :: Prioriteiten",
+            "contains PROJECTANALYSE.md :: Sessies",
+            "contains PROJECTANALYSE.md :: Acceptatiecriteria",
+            "model: Elke voorgestelde sessie heeft een doel, concrete bestanden en toetsbare acceptatiecriteria."
+          ],
+          "approval": false
+        }
+      ],
+      "version": 1,
+      "mode": "analyse"
+    }
+  ]
+}

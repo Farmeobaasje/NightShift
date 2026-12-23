@@ -1,0 +1,58 @@
+{
+  "nsboot": 1,
+  "name": "Voorbeeld 1 — Temperatuur omrekenen (1 sessie)",
+  "description": "De kleinste volledige run: één webpagina, één sessie. Uitgewerkt in de handleiding.",
+  "project": {
+    "preset": "static-html"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "set -e\nmkdir -p src tests\ncat > index.html <<'EINDE'\n<!doctype html>\n<html lang=\"nl\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Temperatuur omrekenen</title>\n  <link rel=\"icon\" href=\"data:,\">\n  <link rel=\"stylesheet\" href=\"src/stijl.css\">\n</head>\n<body>\n  <main><h1>Temperatuur omrekenen</h1></main>\n  <script src=\"src/app.js\"></script>\n</body>\n</html>\nEINDE\nprintf 'body { font-family: system-ui, sans-serif; margin: 2rem; }\\n' > src/stijl.css\nprintf 'document.documentElement.dataset.js = \"klaar\";\\n' > src/app.js\ncat > tests/start.test.mjs <<'EINDE'\nimport assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { test } from 'node:test';\ntest('de pagina is Nederlands', () => assert.match(readFileSync('index.html', 'utf8'), /<html lang=\"nl\">/));\nEINDE",
+      "timeout": 120
+    },
+    "qa": {
+      "routes": [
+        "/"
+      ]
+    },
+    "tests": [
+      {
+        "id": "test",
+        "kind": "test",
+        "command": "node --test tests/*.test.mjs",
+        "timeout": 120
+      }
+    ]
+  },
+  "goal": "Maak een eenvoudige Nederlandse webpagina die Celsius omrekent naar Fahrenheit en terug. Toon een duidelijke melding bij ongeldige invoer. Geen externe bibliotheken.",
+  "agent": {
+    "hours": 1,
+    "cycles": 0,
+    "actions": 25,
+    "num_ctx": 65536,
+    "park_cycles": 3,
+    "allow": {
+      "commands": true,
+      "network": false,
+      "packages": false,
+      "fetch": false
+    }
+  },
+  "sessions": [
+    {
+      "name": "Bouw en controleer de temperatuurconverter",
+      "goal": "Maak een eenvoudige Nederlandstalige webpagina met één invoerveld, een keuze voor de omrekenrichting en een duidelijke weergave van het resultaat of de foutmelding. Gebruik uitsluitend standaard HTML, CSS en JavaScript.",
+      "criteria": [
+        "qa",
+        "model: De pagina opent rechtstreeks als lokaal HTML-bestand en toont Nederlandstalige labels, knoppen en meldingen.",
+        "model: De richting Celsius naar Fahrenheit geeft voor 0 °C als uitkomst 32 °F.",
+        "model: De richting Fahrenheit naar Celsius geeft voor 32 °F als uitkomst 0 °C.",
+        "model: Het invoerveld accepteert een decimale komma en een decimale punt. Zowel -12,5 °C als -12.5 °C geeft 9,5 °F.",
+        "model: Een leeg veld, tekst en een onvolledig getal zoals 12, tonen een duidelijke Nederlandstalige melding die aangeeft dat de gebruiker een geldig getal moet invoeren.",
+        "model: Na ongeldige invoer verdwijnt een eventueel eerder getoond resultaat.",
+        "model: De pagina werkt zonder netwerkverbinding en gebruikt geen externe bibliotheken.",
+        "contains index.html :: <html lang=\"nl\">"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "nsboot": 1,
+  "name": "Voorbeeld — portfolio-website vanaf nul (2 uur)",
+  "description": "Volledig voorbeeld van een bootstrap: begint met een lege map, bouwt een statische website (HTML/CSS/JS, geen build) in drie sessies met controleerbare criteria, en heeft één idee (variant). Kopieer dit bestand en pas naam, doel en sessies aan voor je eigen project.",
+  "project": {
+    "preset": "static-html"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "mkdir -p assets css js && touch index.html",
+      "timeout": 120
+    },
+    "qa": {
+      "routes": ["/", "/werk/", "/contact/"]
+    }
+  },
+  "goal": "Bouw een snelle, toegankelijke portfolio-website in het Nederlands voor een fictieve ontwerper, Sam de Vries.\n\nPagina's: home (/), werk (/werk/) en contact (/contact/). Eén gedeelde navigatie op elke pagina, een eigen <title> en meta description per pagina, en geen horizontale scroll op mobiel (375 px).\n\nStijl: rustig, veel witruimte, één accentkleur, systeemlettertypen. Geen externe frameworks of CDN's: alleen eigen HTML, CSS en een beetje JavaScript.\n\nInhoud: echte, korte Nederlandse teksten (geen lorem ipsum). Afbeeldingen mogen eenvoudige SVG's zijn die je zelf maakt.",
+  "agent": {
+    "num_ctx": 65536,
+    "actions": 40,
+    "hours": 2,
+    "cycles": 0,
+    "allow": { "commands": true, "network": false, "packages": false, "fetch": false, "plugins": false }
+  },
+  "sessions": [
+    {
+      "name": "Basis: homepagina met navigatie",
+      "goal": "Maak index.html met header, navigatie naar /, /werk/ en /contact/, een introductie van Sam en een footer. Zet de stijl in css/style.css.",
+      "criteria": [
+        "route /",
+        "file css/style.css",
+        "contains index.html :: <nav",
+        "qa"
+      ]
+    },
+    {
+      "name": "Werk en contact",
+      "goal": "Maak werk/index.html met drie projectkaarten (titel, korte omschrijving, eigen SVG) en contact/index.html met een contactformulier (naam, e-mail, bericht) dat met JavaScript een bedankmelding toont zonder te versturen.",
+      "criteria": [
+        "route /werk/",
+        "route /contact/",
+        "dom /contact/ :: form input[type=email]",
+        "notcontains **/*.html :: (?i)lorem ipsum",
+        "qa"
+      ]
+    },
+    {
+      "name": "Afwerking (wacht op jouw goedkeuring)",
+      "goal": "Controleer contrast, focusstijlen en alt-teksten. Zorg dat alle pagina's op mobiel goed lezen. Schrijf in README.md wat de site is en hoe je hem opent.",
+      "approval": true,
+      "criteria": [
+        "file README.md",
+        "qa",
+        "look / :: Ziet de homepagina er verzorgd en rustig uit, met duidelijke navigatie?"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "name": "Donker thema",
+      "goal_append": "Gebruik een donker kleurenschema met hoog contrast en een lichte accentkleur."
+    }
+  ]
+}

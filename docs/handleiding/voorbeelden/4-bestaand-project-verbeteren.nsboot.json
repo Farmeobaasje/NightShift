@@ -1,0 +1,47 @@
+{
+  "nsboot": 1,
+  "name": "Voorbeeld 4 — Bestaande website verbeteren (2 sessies)",
+  "description": "Sjabloon. Vervang bij project.source het pad door je eigen map en pas de bestandsnamen aan.",
+  "project": {
+    "source": "C:\\Projecten\\mijn-website",
+    "preset": "static-html"
+  },
+  "goal": "# Mijn website verbeteren\n\nDe website bestaat al en werkt. Bezoekers met een telefoon haken af en het contactformulier geeft geen duidelijke melding.\n\n## Wat er moet veranderen\n- Op een scherm van 390 pixels breed past alles, zonder zijwaarts schuiven.\n- Het menu is op een telefoon te openen en te sluiten, ook met het toetsenbord.\n- Het contactformulier legt bij een leeg of ongeldig veld uit wat er mist.\n\n## Wat zo blijft\nKleuren, teksten, afbeeldingen en alle bestaande adressen van pagina's.",
+  "agent": {
+    "hours": 2,
+    "cycles": 0,
+    "actions": 25,
+    "num_ctx": 65536,
+    "park_cycles": 3,
+    "allow": {
+      "commands": true,
+      "network": false,
+      "packages": false,
+      "fetch": false
+    }
+  },
+  "sessions": [
+    {
+      "name": "1 · Goed op de telefoon",
+      "goal": "Pas de bestaande opmaak aan zodat elke pagina op 390 pixels breed past. Geef het menu een knop #menu-knop met aria-expanded die op smalle schermen het menu opent en sluit. Laat kleuren, teksten en afbeeldingen ongewijzigd.",
+      "criteria": [
+        "qa",
+        "dom / :: #menu-knop[aria-expanded]",
+        "design /",
+        "look / :: Past alles op dit scherm en is de tekst goed leesbaar?",
+        "model: Kleuren, teksten en afbeeldingen zijn gelijk gebleven."
+      ]
+    },
+    {
+      "name": "2 · Duidelijk contactformulier",
+      "approval": true,
+      "goal": "Laat het bestaande contactformulier bij een leeg veld of een ongeldig e-mailadres een Nederlandse melding bij dat veld tonen. Bewaar wat de bezoeker al had ingevuld. Verstuur tijdens tests niets.",
+      "criteria": [
+        "qa",
+        "dom /contact/ :: form [aria-describedby]",
+        "model: Een leeg veld en een ongeldig e-mailadres geven elk een melding die uitlegt wat er moet worden ingevuld.",
+        "model: Na een fout staan de andere ingevulde velden er nog."
+      ]
+    }
+  ]
+}

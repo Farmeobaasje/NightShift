@@ -1,0 +1,61 @@
+{
+  "nsboot": 1,
+  "name": "Mijn project",
+  "description": "Korte uitleg voor in de lijst.",
+  "project": {
+    "preset": "static-html"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "set -e\nmkdir -p src tests\ncat > index.html <<'EINDE'\n<!doctype html>\n<html lang=\"nl\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Mijn project</title>\n  <link rel=\"icon\" href=\"data:,\">\n  <link rel=\"stylesheet\" href=\"src/stijl.css\">\n</head>\n<body>\n  <main><h1>Mijn project</h1></main>\n  <script src=\"src/app.js\"></script>\n</body>\n</html>\nEINDE\nprintf 'body { font-family: system-ui, sans-serif; margin: 2rem; }\\n' > src/stijl.css\nprintf 'document.documentElement.dataset.js = \"klaar\";\\n' > src/app.js\ncat > tests/start.test.mjs <<'EINDE'\nimport assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { test } from 'node:test';\ntest('de pagina is Nederlands', () => assert.match(readFileSync('index.html', 'utf8'), /<html lang=\"nl\">/));\nEINDE",
+      "timeout": 120
+    },
+    "qa": {
+      "routes": [
+        "/"
+      ]
+    },
+    "tests": [
+      {
+        "id": "test",
+        "kind": "test",
+        "command": "node --test tests/*.test.mjs",
+        "timeout": 120
+      }
+    ]
+  },
+  "goal": "# Mijn project\n\nVoor wie is het en waarvoor?\n\n## Wat je ermee doet\n1. Eerste stap.\n2. Tweede stap.\n\n## Vaste regels\n- Voorbeelden met echte getallen of teksten.\n\n## Niet in deze versie\nWat er bewust niet in zit.",
+  "agent": {
+    "hours": 2,
+    "cycles": 0,
+    "actions": 25,
+    "num_ctx": 65536,
+    "park_cycles": 3,
+    "allow": {
+      "commands": true,
+      "network": false,
+      "packages": false,
+      "fetch": false
+    }
+  },
+  "sessions": [
+    {
+      "name": "1 · Het eerste dat werkt",
+      "goal": "Beschrijf wat er na deze sessie werkt, met bestandsnamen en teksten.",
+      "criteria": [
+        "qa",
+        "file index.html",
+        "model: Beschrijf in één zin wat een bezoeker kan zien of doen."
+      ]
+    },
+    {
+      "name": "2 · Zelf bekijken",
+      "approval": true,
+      "goal": "Loop het hele doel na en repareer wat afwijkt. Voeg niets nieuws toe. Schrijf in README.md hoe je het opent.",
+      "criteria": [
+        "qa",
+        "file README.md"
+      ]
+    }
+  ]
+}

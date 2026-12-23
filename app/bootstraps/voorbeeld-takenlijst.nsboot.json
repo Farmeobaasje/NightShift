@@ -1,0 +1,29 @@
+{
+  "nsboot": 1,
+  "name": "Takenlijst voor de browser",
+  "project": {
+    "preset": "static-html"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "touch index.html"
+    }
+  },
+  "goal": "Maak een Nederlandstalige takenlijst met toevoegen, afvinken en bewaren in localStorage. Gebruik losse HTML, CSS en JavaScript.",
+  "agent": {
+    "hours": 1,
+    "cycles": 5
+  },
+  "sessions": [
+    {
+      "name": "Takenlijst voor de browser",
+      "goal": "Maak een Nederlandstalige takenlijst met toevoegen, afvinken en bewaren in localStorage. Gebruik losse HTML, CSS en JavaScript.",
+      "criteria": [
+        "qa",
+        "dom / :: form",
+        "dom / :: input",
+        "model: Taken kunnen worden toegevoegd en afgevinkt en blijven na herladen bewaard."
+      ]
+    }
+  ]
+}

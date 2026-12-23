@@ -1,0 +1,143 @@
+{
+  "nsboot": 1,
+  "name": "Voorbeeld — Urenbriefje, een kleine webapp (3 uur)",
+  "description": "Klein, volledig voorbeeld om van te leren: een pagina waarop een zelfstandige gewerkte uren per klant bijhoudt. Begint met een lege map, zonder installatie van pakketten.",
+  "project": {
+    "preset": "static-html"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "set -e\nmkdir -p src tests\ncat > index.html <<'EINDE'\n<!doctype html>\n<html lang=\"nl\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Urenbriefje</title>\n  <meta name=\"description\" content=\"Houd je gewerkte uren per klant bij.\">\n  <link rel=\"icon\" href=\"data:,\">\n  <link rel=\"stylesheet\" href=\"src/stijl.css\">\n</head>\n<body>\n  <main><h1>Urenbriefje</h1></main>\n  <script type=\"module\" src=\"src/app.mjs\"></script>\n</body>\n</html>\nEINDE\nprintf 'body { font-family: system-ui, sans-serif; margin: 2rem; }\\n' > src/stijl.css\nprintf 'document.documentElement.dataset.js = \"klaar\";\\n' > src/app.mjs\ncat > tests/start.test.mjs <<'EINDE'\nimport assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { test } from 'node:test';\ntest('de pagina is Nederlands', () => assert.match(readFileSync('index.html', 'utf8'), /<html lang=\"nl\">/));\nEINDE",
+      "timeout": 120
+    },
+    "qa": {
+      "routes": [
+        "/"
+      ],
+      "viewports": [
+        [
+          1280,
+          800,
+          "desktop"
+        ],
+        [
+          390,
+          844,
+          "mobile"
+        ]
+      ]
+    },
+    "tests": [
+      {
+        "id": "test",
+        "kind": "test",
+        "command": "node --test --experimental-test-coverage tests/*.test.mjs",
+        "timeout": 120
+      }
+    ]
+  },
+  "goal": "# Urenbriefje\n\nEen webpagina voor een zelfstandige die per dag bijhoudt hoelang er voor welke klant is gewerkt, en aan het eind van de week het totaal wil weten.\n\n## Wat je ermee doet\n1. Je vult een klant, een begintijd, een eindtijd en eventueel pauze in minuten in en drukt op \"Toevoegen\".\n2. De regel verschijnt direct in de lijst, met de gewerkte tijd. Onder de lijst staat het totaal per klant en het totaal samen.\n3. Je verwijdert een regel met een knop. Met \"Ongedaan maken\" zet je hem terug.\n4. Na herladen staat alles er nog.\n\n## Vaste regels\n- Alle rekenregels staan in src/uren.mjs, zonder DOM: minuten(begin, eind, pauze), totaal(regels) en alsTijd(minuten).\n- minuten(\"09:00\", \"17:30\", 30) is 480. Ligt het einde voor het begin, dan loopt het werk door na middernacht: minuten(\"22:00\", \"02:00\", 0) is 240.\n- Een ongeldige tijd, een negatieve pauze of een pauze die langer is dan de werktijd geeft een fout met de tekst wat er mis is.\n- alsTijd(485) is \"8:05\".\n- totaal(regels) geeft de minuten per klant en samen. \"Jansen\" en \" jansen \" zijn dezelfde klant.\n\n## Uiterlijk\nRustig en zakelijk, als een papieren werkbriefje: licht papier, donkerblauwe inkt, één groene hoofdknop. Cijfers staan recht onder elkaar. Alles past op een telefoon van 390 pixels breed.\n\n## Niet in deze versie\nGeen accounts, server, export of facturen. Gegevens blijven in localStorage. Geen framework en geen bestanden van buiten.",
+  "agent": {
+    "hours": 3,
+    "cycles": 0,
+    "actions": 25,
+    "num_ctx": 65536,
+    "park_cycles": 3,
+    "allow": {
+      "commands": true,
+      "network": false,
+      "packages": false,
+      "fetch": false
+    }
+  },
+  "sessions": [
+    {
+      "name": "1 · Rekenen met tijden",
+      "goal": "Maak src/uren.mjs met minuten, totaal en alsTijd, precies volgens de vaste regels in het doel en zonder DOM. Schrijf tests/uren.test.mjs met alle voorbeelden uit het doel, werk na middernacht, een ongeldige tijd, een te lange pauze en twee schrijfwijzen van dezelfde klant.",
+      "files": [
+        "src/uren.mjs",
+        "tests/uren.test.mjs"
+      ],
+      "max_lines": 250,
+      "criteria": [
+        "test",
+        "coverage >= 80",
+        "file src/uren.mjs",
+        "file tests/uren.test.mjs",
+        "notcontains src/uren.mjs :: document\\.|window\\.|localStorage"
+      ]
+    },
+    {
+      "name": "2 · Uren toevoegen en zien",
+      "goal": "Maak in index.html een formulier #uren-formulier met gelabelde velden klant, begin, eind en pauze en de knop \"Toevoegen\". Toon de regels in #regels en de totalen in #totalen; reken alleen met src/uren.mjs. Een fout verschijnt als tekst in #melding met aria-live. Bij een lege lijst staat er een korte uitnodiging. Werk het uiterlijk uit zoals in het doel staat.",
+      "files": [
+        "index.html",
+        "src/app.mjs",
+        "src/stijl.css"
+      ],
+      "context": [
+        "src/uren.mjs"
+      ],
+      "max_lines": 250,
+      "criteria": [
+        "qa",
+        "test",
+        "dom / :: #uren-formulier input[name=klant]",
+        "dom / :: #uren-formulier input[type=time][name=begin]",
+        "dom / :: #regels",
+        "dom / :: #totalen",
+        "dom / :: #melding[aria-live]",
+        "design /",
+        "look / :: Lijkt dit op een rustig, verzorgd werkbriefje met een duidelijk formulier en één opvallende knop?"
+      ]
+    },
+    {
+      "name": "3 · Bewaren, verwijderen en terugzetten",
+      "goal": "Maak src/opslag.mjs met lees(tekst) en schrijf(regels), los van localStorage zelf, zodat tests het zonder browser kunnen controleren. Kapotte of ontbrekende opslag geeft een lege lijst. Voeg per regel een verwijderknop toe en toon daarna de knop #ongedaan die de regel op dezelfde plek terugzet.",
+      "files": [
+        "src/opslag.mjs",
+        "tests/opslag.test.mjs",
+        "src/app.mjs"
+      ],
+      "context": [
+        "src/app.mjs"
+      ],
+      "max_lines": 250,
+      "criteria": [
+        "qa",
+        "test",
+        "file src/opslag.mjs",
+        "contains src/** :: localStorage",
+        "dom / :: #ongedaan",
+        "model: Tests bewijzen dat kapotte opslag een lege lijst geeft en dat terugzetten de oude volgorde herstelt."
+      ]
+    },
+    {
+      "name": "4 · Zelf proberen (wacht op jouw goedkeuring)",
+      "approval": true,
+      "goal": "Loop het hele doel na met alleen het toetsenbord en op een smal scherm. Repareer wat afwijkt; voeg niets nieuws toe. Schrijf in README.md hoe je de pagina opent en de tests draait.",
+      "files": [
+        "README.md"
+      ],
+      "context": [
+        "index.html",
+        "src/app.mjs"
+      ],
+      "max_lines": 250,
+      "criteria": [
+        "qa",
+        "test",
+        "file README.md",
+        "design /",
+        "notcontains **/*.html :: (?i)lorem ipsum",
+        "look / :: Ziet de pagina er op dit formaat af en goed leesbaar uit?"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "name": "Donkere versie",
+      "goal_append": "Gebruik een donkere achtergrond met licht papierwit voor tekst. De hoofdknop blijft groen en alle tekst houdt genoeg contrast."
+    }
+  ]
+}

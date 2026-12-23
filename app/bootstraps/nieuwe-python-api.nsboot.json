@@ -1,0 +1,115 @@
+{
+  "nsboot": 1,
+  "name": "Nieuwe Python-API (sjabloon)",
+  "description": "FastAPI-service vanaf een lege map: eerst acceptatietests (jij keurt ze goed), daarna de implementatie tot de vergrendelde tests slagen. Optioneel met PostgreSQL.",
+  "project": {
+    "source": "E:\\Projects\\nieuwe-api",
+    "preset": "python-web"
+  },
+  "profile": {
+    "server": {
+      "start": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+      "port": 8000,
+      "ready": "/health",
+      "timeout": 90
+    },
+    "tests": [
+      {
+        "id": "test",
+        "command": "python -m pytest -q --cov=app --cov-report=term",
+        "kind": "test",
+        "timeout": 900
+      }
+    ],
+    "acceptance": {
+      "dir": "acceptance",
+      "command": "python -m pytest -q acceptance"
+    },
+    "http": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": 200
+      }
+    ],
+    "deps": {
+      "kind": "pip",
+      "preinstall": [
+        "fastapi",
+        "uvicorn",
+        "pytest",
+        "pytest-cov",
+        "httpx"
+      ]
+    },
+    "scaffold": {
+      "command": "mkdir -p app tests && touch app/__init__.py tests/__init__.py && printf \"# dependencies\\n\" > requirements.txt"
+    }
+  },
+  "goal": "Bouw een REST-API voor een takenlijst: GET/POST /tasks, GET/PATCH/DELETE /tasks/{id}, validatie met duidelijke foutmeldingen, opslag in het geheugen, en GET /health. Schrijf requirements.txt bij.",
+  "agent": {
+    "model": "qwen3.5:9b",
+    "num_ctx": 65536,
+    "actions": 60,
+    "auto_compact": 80,
+    "hours": 8,
+    "cycles": 0
+  },
+  "sessions": [
+    {
+      "name": "Acceptatietests opstellen",
+      "goal": "Schrijf in acceptance/ pytest-tests die het gewenste API-gedrag vastleggen met de FastAPI TestClient. Ze mogen nu falen, maar moeten draaien.",
+      "acceptance": true,
+      "criteria": [
+        "file acceptance/test_tasks_api.py",
+        "contains acceptance/** :: TestClient",
+        "model: De tests dekken alle endpoints, foutgevallen (404, 422) en zijn deterministisch."
+      ]
+    },
+    {
+      "name": "API implementeren",
+      "goal": "Implementeer app/main.py tot de vergrendelde acceptatietests slagen.",
+      "criteria": [
+        "acceptance",
+        "test",
+        "http GET /health 200",
+        "coverage >= 80"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "name": "Met PostgreSQL",
+      "goal_append": "Sla taken op in PostgreSQL via SQLAlchemy (DATABASE_URL); maak tabellen bij het opstarten.",
+      "profile": {
+        "services": [
+          {
+            "name": "db",
+            "image": "postgres:16",
+            "env": {
+              "POSTGRES_PASSWORD": "nightshift",
+              "POSTGRES_DB": "app"
+            },
+            "ready": "pg_isready -U postgres",
+            "port": 5432
+          }
+        ],
+        "env": {
+          "DATABASE_URL": "postgresql+psycopg://postgres:nightshift@db:5432/app"
+        },
+        "deps": {
+          "kind": "pip",
+          "preinstall": [
+            "fastapi",
+            "uvicorn",
+            "pytest",
+            "pytest-cov",
+            "httpx",
+            "sqlalchemy",
+            "psycopg[binary]"
+          ]
+        }
+      }
+    }
+  ]
+}

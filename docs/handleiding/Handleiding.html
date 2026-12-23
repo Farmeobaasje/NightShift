@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="beelden/logo.png">
+<title>NightShift — handleiding</title>
+<style>
+/* Huisstijl Eikel & tijger (16-12) */
+:root{--bg:#fbf8f3;--fg:#1b1838;--mute:#5d587e;--line:#e2dbee;--soft:#f1ecf8;--link:#6a4bc4;--good:#1d7a5b;--bad:#b23a5a;--note:#fff0d9;--accent:#d9772e;--gold:#b8831f;--brand:linear-gradient(135deg,#f8c46e,#f0943f 45%,#d8673a)}
+@media(prefers-color-scheme:dark){:root{--bg:#080a1c;--fg:#f2eeff;--mute:#aba7d8;--line:#282a58;--soft:#141535;--link:#b9a4ff;--good:#55dcae;--bad:#ff7096;--note:#2a1f14;--accent:#f0943f;--gold:#f8c46e}
+body{background:radial-gradient(1100px 700px at 10% -10%,rgba(123,95,208,.18),transparent 60%),radial-gradient(900px 600px at 105% 110%,rgba(240,148,63,.10),transparent 60%),var(--bg);background-attachment:fixed}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:56px;max-width:1140px;margin:0 auto;padding:40px 24px 100px}
+nav{position:sticky;top:24px;align-self:start;font-size:14px;max-height:calc(100vh - 48px);overflow:auto}
+nav b{display:block;margin-bottom:8px}
+nav a{display:block;padding:4px 0;color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--link)}
+a{color:var(--link)}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px;display:flex;align-items:center;gap:16px}
+h1 img{width:72px;height:72px;flex:none;filter:drop-shadow(0 0 12px rgba(155,128,224,.45))}
+h1 span{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:25px;line-height:1.25;margin:64px 0 12px;padding-top:20px;border-top:2px solid transparent;border-image:linear-gradient(90deg,var(--accent),rgba(123,95,208,.6),transparent) 1}
+h3{font-size:18px;margin:32px 0 6px;color:var(--gold)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+.lead{font-size:18px;color:var(--mute)}
+figure{margin:20px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+code{font:14px/1.5 Consolas,"Cascadia Mono",monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--soft);padding:14px 16px;border-radius:6px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.let{background:var(--note);padding:12px 16px;border-radius:8px;margin:16px 0;border-left:3px solid var(--accent)}
+.goed{color:var(--good);font-weight:600}.fout{color:var(--bad);font-weight:600}
+.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.wrap{display:block;padding:24px 18px 60px}nav{position:static;margin-bottom:32px;max-height:none}h1{font-size:28px}}
+@media print{:root{--bg:#fff;--fg:#111;--mute:#444;--line:#ccc;--soft:#f3f4f6;--link:#111;--note:#f7f2e2;--gold:#111;--accent:#999}body{background:#fff}h1 span{color:#111;background:none}.wrap{display:block;max-width:none;padding:0}nav{position:static;max-height:none;break-after:page}h2{break-after:avoid;margin-top:34px}h3{break-after:avoid}figure,pre,tr,.let{break-inside:avoid}body{font-size:11pt}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Inhoud">
+<b>Inhoud</b>
+<a href="#wat">1. Wat NightShift doet</a>
+<a href="#klaarzetten">2. Alles klaarzetten</a>
+<a href="#eerste">3. Je eerste run</a>
+<a href="#verloop">4. Wat er in een sessie gebeurt</a>
+<a href="#schrijven">5. Een goede sessie schrijven</a>
+<a href="#criteria">6. Alle criteria</a>
+<a href="#voorbeelden">7. Uitgewerkte voorbeelden</a>
+<a href="#llm">8. Een plan laten schrijven</a>
+<a href="#bijsturen">9. Meekijken en bijsturen</a>
+<a href="#resultaat">10. Het resultaat gebruiken</a>
+<a href="#instellingen">11. Belangrijke instellingen</a>
+<a href="#problemen">12. Problemen oplossen</a>
+<a href="#grenzen">13. Wat het niet goed kan</a>
+<a href="#mappen">14. Mappen en veiligheid</a>
+<a href="#woorden">15. Woordenlijst</a>
+<a href="#snelkaart">16. Snelkaart</a>
+<a href="#nieuw">17. Nieuw op 18 december</a>
+<a href="#schermen">18. Alle schermen</a>
+</nav>
+<main>
+<h1><img src="beelden/logo.png" alt=""><span>NightShift</span> — handleiding</h1>
+<p class="lead">Voor wie NightShift nog nooit heeft gebruikt. Je hoeft niet te kunnen programmeren.</p>
+<p>Wil je meteen beginnen? Doe <a href="#klaarzetten">hoofdstuk 2</a> één keer en volg daarna <a href="#eerste">hoofdstuk 3</a>. Is alles al geïnstalleerd, dan heb je na ongeveer een kwartier je eerste resultaat.</p>
+<p>Deze handleiding hoort bij NightShift 1.1.0-rc1 met Mission Control 2.0.0-dev. Laatst bijgewerkt op 18 december 2026.</p>
+
+<h2 id="wat">1. Wat NightShift doet</h2>
+<p>Je beschrijft wat je wilt hebben. Een AI-model op je eigen pc bouwt het, en NightShift controleert na elke ronde of het werk echt klopt. Dat kan uren doorgaan zonder dat je erbij zit, bijvoorbeeld 's nachts.</p>
+<div class="tw"><table>
+<tr><th>Wie</th><th>Taak</th></tr>
+<tr><td><b>Jij</b></td><td>Beschrijft de opdracht, controleert het plan en beslist of het resultaat goed genoeg is.</td></tr>
+<tr><td><b>Codex</b> (optioneel)</td><td>Denkt mee. Maakt het plan, schrijft per ronde een werkorder en vergelijkt het eindresultaat met je opdracht. Standaard leest Codex alleen. Als je dat kiest, repareert Codex zelf wanneer een sessie vastzit. Claude Code kan dezelfde rol als hulp krijgen (zie <a href="#codex-toegang">Wat de hulp mag</a>).</td></tr>
+<tr><td><b>Lokaal model</b></td><td>Doet het zware werk: bestanden schrijven, testen en fouten herstellen. Zonder Codex maakt dit model ook het plan en doet het de eindcontrole.</td></tr>
+<tr><td><b>NightShift</b></td><td>Bewaakt alles. Het bouwt, test en bekijkt het resultaat in een echte browser. Wat het model zelf beweert, telt niet als bewijs.</td></tr>
+</table></div>
+<h3>Drie woorden die je steeds tegenkomt</h3>
+<ul>
+<li><b>Run</b>: één opdracht van begin tot eind.</li>
+<li><b>Sessie</b>: een deel van die opdracht, met een eigen doel. Sessies lopen één voor één.</li>
+<li><b>Criterium</b>: een eis waaraan een sessie moet voldoen. Een sessie sluit pas als alle criteria tegelijk gehaald zijn, of als jij haar zelf afrondt.</li>
+</ul>
+<p>Binnen een sessie werkt het model in rondes. Zo'n ronde heet een <b>cyclus</b>: werken, controleren, en opnieuw als er nog iets mist.</p>
+
+<h2 id="klaarzetten">2. Alles klaarzetten</h2>
+<p>Dit doe je één keer. Reken op een uur, vooral door de downloads.</p>
+<h3>Je pc</h3>
+<ul>
+<li>Windows 10 of 11, 64-bit.</li>
+<li>Een NVIDIA-videokaart met 12 tot 16 GB videogeheugen, 32 GB werkgeheugen en 100 GB vrije schijfruimte. Met minder kan het ook, maar dan veel trager.</li>
+</ul>
+<h3>Stap 1. De programma's installeren</h3>
+<p>Open <b>Terminal</b> via het Startmenu en voer deze regels één voor één uit.</p>
+<pre><code>winget install Python.Python.3.12</code></pre>
+<pre><code>winget install Docker.DockerDesktop</code></pre>
+<pre><code>winget install Ollama.Ollama</code></pre>
+<pre><code>winget install Git.Git</code></pre>
+<p>Start je pc daarna opnieuw op. Open Docker Desktop en wacht tot er <b>Engine running</b> staat.</p>
+<div class="tw"><table>
+<tr><th>Programma</th><th>Waarvoor</th></tr>
+<tr><td>Python</td><td>NightShift zelf draait hierop.</td></tr>
+<tr><td>Docker Desktop</td><td>Een afgesloten omgeving waarin de gemaakte code draait, los van je eigen bestanden.</td></tr>
+<tr><td>Ollama</td><td>Draait het AI-model op je pc.</td></tr>
+<tr><td>Git</td><td>Bewaart elke stap, zodat je terug kunt.</td></tr>
+</table></div>
+<h3>Stap 2. Een model ophalen</h3>
+<pre><code>ollama pull qwen3.5:9b</code></pre>
+<p>Een model van deze grootte past in 16 GB videogeheugen. Op de pagina <b>Modellen</b> in NightShift zie je per model of het op jouw videokaart past.</p>
+<p>Klik daarna op de modelkaart op <b>Keuren</b>. NightShift test dan in ongeveer een minuut wat het model echt kan: gewone tekst, JSON in het formaat van een run, denkstappen, tools, afbeeldingen bekijken en wijzigingen in code, ook met regelankers. De kaart toont daarna <b>Gekeurd</b>, <b>Gekeurd met beperkingen</b> of <b>Afgekeurd</b>, met per test de uitslag. NightShift past zijn instellingen in een run aan die uitslag aan.</p>
+<ul>
+<li>Vindt de keuring een instelling van het model die het werk breekt, zoals een stopwoord dat het denken afkapt, dan staat er een knop <b>Repareren</b>. NightShift maakt dan een kopie met een eigen naam en die verbetering erin. Het originele model blijft ongewijzigd, en de kopie kost geen extra schijfruimte.</li>
+<li>Bij <b>Zoeken en downloaden</b> kies je eerst wat je zoekt: <b>Model</b> (taalmodellen, zonder LoRA's), <b>Vision</b> (alleen modellen die afbeeldingen kunnen bekijken) of <b>LoRA</b> (aanpassingen voor je hoofdmodel).</li>
+</ul>
+<h3>Stap 3. NightShift installeren</h3>
+<ol>
+<li>Pak het bestand <code>NightShift-…zip</code> uit, bijvoorbeeld in je map Downloads.</li>
+<li>Dubbelklik op <b>Install.cmd</b>. Dit programma controleert wat er nog ontbreekt, biedt aan dat te installeren (typ J) en vraagt in welke map NightShift moet komen. Kies een schijf met genoeg ruimte.</li>
+<li>Open daarna <b>NightShift Mission Control</b> op je bureaublad.</li>
+</ol>
+<h3>Stap 4. Codex koppelen (aanbevolen)</h3>
+<p>Codex maakt betere plannen en ziet meer fouten dan het lokale model. Je hebt een ChatGPT-abonnement nodig, geen API-sleutel.</p>
+<pre><code>winget install OpenJS.NodeJS.LTS</code></pre>
+<p>Sluit Terminal, open het opnieuw en ga verder:</p>
+<pre><code>npm i -g @openai/codex</code></pre>
+<pre><code>codex login</code></pre>
+<p>Er opent een browser waarin je inlogt. Controleer het daarna in Mission Control bij <b>Instellingen → Als een sessie vastzit</b>: bij <b>Codex zakelijk</b> staat dan <b>Verbonden</b>, met je e-mailadres en je limieten. Je kunt ook daar op <b>Inloggen</b> klikken in plaats van <code>codex login</code> te typen. Het pad en <b>Versie controleren</b> staan onder <b>Meer over de hulp</b>.</p>
+<h3>Klaar om te beginnen?</h3>
+<ul>
+<li>Docker Desktop staat op <b>Engine running</b>.</li>
+<li>Ollama draait. Je ziet het pictogram rechtsonder bij de klok.</li>
+<li>Linksonder in NightShift staat bij <b>Codex over</b> een percentage. Gebruik je geen Codex, dan staat er <b>Onbekend</b>. Dat is geen probleem.</li>
+<li>Games, emulators en andere zware programma's zijn dicht. Het model heeft de videokaart en veel geheugen nodig.</li>
+</ul>
+
+<h2 id="eerste">3. Je eerste run</h2>
+<p>We maken een webpagina die Celsius omrekent naar Fahrenheit en terug. Dit is de kleinste volledige run: één sessie.</p>
+<h3>Stap 1. Kies een startpunt</h3>
+<p>Klik op <b>＋ Project starten</b>.</p>
+<figure><img width="1920" height="1290" src="beelden/01-project-starten.webp" alt="Startscherm met vier kaarten: Bestaande map analyseren, Nieuw project bouwen, Applicatiepakket analyseren en Online website analyseren"><figcaption>Onderaan staan je eerdere projecten.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Kaart</th><th>Wanneer</th></tr>
+<tr><td>Bestaande map analyseren</td><td>Je hebt al code en wilt weten hoe die werkt. Je krijgt een rapport. Je eigen bestanden blijven zoals ze zijn.</td></tr>
+<tr><td>Nieuw project bouwen</td><td>Je hebt een idee en begint met niets.</td></tr>
+<tr><td>Applicatiepakket analyseren</td><td>Je wilt weten wat er in een Android- of Windows-programma zit.</td></tr>
+<tr><td>Online website analyseren</td><td>Je wilt een rapport over één openbare webpagina.</td></tr>
+</table></div>
+<h3>Stap 2. Schrijf je doel</h3>
+<p>Kies <b>Nieuw project bouwen</b>. Laat de projectmap leeg, dan maakt NightShift zelf een nieuwe map. Kies bij <b>Profiel</b> voor <b>Website, losse HTML/CSS/JS zonder build</b>. Schrijf bij <b>2 · Doel</b>:</p>
+<pre><code>Maak een eenvoudige Nederlandse webpagina die Celsius omrekent naar
+Fahrenheit en terug. Toon een duidelijke melding bij ongeldige invoer.
+Geen externe bibliotheken.</code></pre>
+<figure><img width="1920" height="1290" src="beelden/02-nieuw-project.webp" alt="Het formulier Nieuw project bouwen met projecttemplates, projectmap, profiel en doel"><figcaption>Bovenaan kun je ook een kant-en-klaar voorbeeldplan kiezen.</figcaption></figure>
+<h3>Stap 3. Laat het sessieplan maken</h3>
+<p>Klik op <b>Sessieplan maken met Codex / lokaal</b>. In onze proef duurde dat 18 seconden met Codex. Je krijgt een voorstel. Klik op de naam van een sessie om de criteria te lezen en kies dan <b>Huidig plan vervangen</b>.</p>
+<figure><img width="1920" height="1290" src="beelden/05-sessieplan.webp" alt="Het sessieplan met één sessie, Bouw en controleer de temperatuurconverter, met negen criteria"><figcaption>Eén sessie met negen criteria. Met Bewerken pas je een sessie aan.</figcaption></figure>
+<div class="let"><b>Lees het plan altijd.</b> Staat alles wat je wilt ergens in de criteria? Wat er niet in staat, wordt minder goed gecontroleerd. Dit is het beste moment om bij te sturen.</div>
+<h3>Stap 4. Starten</h3>
+<ol>
+<li>Open <b>Model, tools en rechten</b> en controleer of je model gekozen is.</li>
+<li>Wil je Codex gebruiken? Kies bij <b>D · Hulp bij vastlopen</b> voor <b>Codex (op deze pc)</b> en zet <b>Codex mag bijspringen</b> aan. Kies daaronder <b>wat Codex mag</b>: alleen advies, zelf repareren in de projectmap, of volledige toegang.</li>
+<li>Zet onderaan het vinkje bij <b>Docker-images en project-dependencies mogen gedownload worden</b>. De eerste keer is dat ongeveer 2 GB.</li>
+<li>Klik op <b>START NIGHT SHIFT</b>.</li>
+</ol>
+<figure><img width="1920" height="1290" src="beelden/08-controleren-en-starten.webp" alt="Het blok Controleren en starten met de Nachtmodus, het vinkje voor downloads en de startknop"><figcaption>De startknop wordt pas actief als het vinkje aan staat en er geen fouten zijn.</figcaption></figure>
+<h3>Stap 5. Bekijk het resultaat</h3>
+<p>Staat er <b>kandidaat klaar</b>, dan zijn alle sessies afgerond. Klik op <b>Preview openen</b>.</p>
+<figure><img width="1920" height="1290" src="beelden/10-overzicht.webp" alt="Het overzicht van de run met de status kandidaat klaar, de mappen en de knop Preview openen"><figcaption>Alles is groen: de sessie is klaar en de preview kan open.</figcaption></figure>
+<figure><img src="beelden/resultaatpagina.png" alt="De gebouwde pagina Temperatuurconverter met 36,6 graden Celsius omgerekend naar 97,88 graden Fahrenheit"><figcaption>De pagina uit deze proefrun. Alle tien waarden die we zelf invulden, gingen goed.</figcaption></figure>
+
+<h2 id="verloop">4. Wat er in een sessie gebeurt</h2>
+<p>Dit zijn de echte tijden van de run hierboven. Codex stond aan.</p>
+<div class="tw"><table>
+<tr><th>Tijd</th><th>Wat er gebeurde</th></tr>
+<tr><td class="t">22:38:59</td><td>De run start. NightShift maakt een nieuwe map met een bijna lege pagina en test of die werkt.</td></tr>
+<tr><td class="t">22:40:23</td><td><b>Sessie 1 begint.</b> Codex leest de bestanden en schrijft in 38 seconden een werkorder.</td></tr>
+<tr><td class="t">22:41:02</td><td>Het lokale model voert de werkorder uit in 22 stappen: lezen, schrijven, testen en de pagina op computer- en telefoonformaat bekijken.</td></tr>
+<tr><td class="t">22:44:51</td><td>Het model zegt dat het klaar is. <b>Dat telt nog niet.</b> NightShift test alles opnieuw en beoordeelt de criteria.</td></tr>
+<tr><td class="t">22:45:30</td><td>9 van de 9 criteria gehaald. De sessie sluit.</td></tr>
+<tr><td class="t">22:45:48</td><td><b>Eindcontrole.</b> Codex vergelijkt het resultaat met je oorspronkelijke opdracht: 6 van de 6 onderdelen aanwezig.</td></tr>
+<tr><td class="t">22:46:18</td><td>Status <b>kandidaat klaar</b>, na ruim 7 minuten.</td></tr>
+</table></div>
+<h3>Wat er in een werkorder staat</h3>
+<p>In een werkorder schrijft Codex geen code, maar vertelt het precies wat er moet gebeuren. Een stukje uit de werkorder van deze run:</p>
+<pre><code>Bestand:     index.html, regels 6–7 en 12–13
+Wijziging:   Vervang titel en h1 door 'Temperatuurconverter'. Plaats een
+             formulier met een invoerveld, een keuze voor de richting en
+             de knop 'Omrekenen'. Plaats na de knop een lege plek voor het
+             resultaat en een lege foutmelding.
+Controleren: 0 → 32 °F, 32 → 0 °C, en zowel -12,5 als -12.5 → 9,5 °F.</code></pre>
+<p>Kwam de vorige ronde vooruit (er zijn criteria bij gekomen), dan gebruikt de volgende ronde dezelfde werkorder nog één keer. Dat scheelt een Codex-vraag. NightShift leest de bestanden uit de werkorder dan wel opnieuw in, zodat het model de nieuwste versie ziet. Ging er iets mis of gaf jij feedback, dan schrijft Codex altijd een nieuwe.</p>
+<h3>Als het niet in één keer lukt</h3>
+<ul>
+<li>Is een criterium niet gehaald, dan begint een nieuwe cyclus. Het model krijgt te zien wat er misging.</li>
+<li>Komt een sessie een paar cycli niet vooruit, dan springt een hulp uit je lijst (Codex, Claude Code) of een groter model bij. Dat werkt alleen als je het hebt aangezet. Wat Codex dan doet, hangt af van <a href="#codex-toegang">Wat de hulp mag</a>.</li>
+<li>Na elke wijziging leest NightShift het bestand meteen opnieuw in. Klopt het niet meer, bijvoorbeeld een CSS-blok dat niet gesloten is, dan hoort het model dat direct. Wil het model een heel bestand overschrijven en daarbij een groot stuk bestaande code kwijtraken, dan schrijft NightShift eerst niets en noemt het de regels die zouden verdwijnen.</li>
+<li>Het model mag één keer per ronde zelf de controle aanvragen, en niet als er niets veranderd is: de uitslag van de vorige controle heeft het al. Ook de browser mag het hoogstens zes keer per ronde gebruiken. De volledige controle aan het eind van elke ronde blijft altijd.</li>
+<li>Het model hoeft niet te zoeken waar iets staat. Bij elke ronde krijgt het een kaart van het project. Onder grotere codebestanden staan daarin de functies, klassen en eventhandlers met hun regelnummers, bijvoorbeeld <code>297–323 fn handleCalculate</code>. Het model leest dan precies dat stuk, of wijzigt het meteen.</li>
+<li>Bij een wijziging moet het model de oude tekst precies overnemen. Lukt dat niet, dan zoekt NightShift alleen naar verschillen in spaties of inspringing, en nooit naar tekst die er ongeveer op lijkt. Kan het model met <b>regelankers</b> werken (de keuring meet dat), dan wijzigt het regels via een nummer met een kort kenmerk, zoals <code>12#kq</code>. Is die regel intussen veranderd, dan weigert NightShift de wijziging en toont het de huidige regels.</li>
+<li>Leest het model steeds hetzelfde bestand zonder iets te veranderen, dan grijpt NightShift in: na drie keer een waarschuwing, na zes keer mag het dat bestand die ronde niet meer lezen en moet het iets doen.</li>
+<li>Stuurt het model een bestand dat precies gelijk is aan wat er al staat, dan verandert er niets. Doet het dat een tweede keer in dezelfde ronde, dan weigert NightShift het en moet het model aan iets anders werken.</li>
+<li>Faalt dezelfde eindtest twee rondes op rij, dan leest NightShift die test en de foutmelding. In Chat zet het een uitleg in gewone woorden van wat de test precies verwacht. Het model krijgt die uitleg in de volgende ronde. Zie <a href="#eindtests">Eigen eindtests meeleveren</a>.</li>
+<li>Mist de eindcontrole een onderdeel van je opdracht, dan maakt NightShift zelf een extra sessie voor precies dat stuk. Dat gebeurt hoogstens twee keer.</li>
+<li>Rond je een sessie zelf af terwijl er nog criteria openstaan, dan vervalt de eindcontrole. Kijk het resultaat dan extra goed na.</li>
+<li>Staat bij een sessie <b>goedkeuring</b>, dan wacht de run tot jij hebt gekeken.</li>
+</ul>
+
+<h2 id="schrijven">5. Een goede sessie schrijven</h2>
+<p>Het lokale model is kleiner dan ChatGPT en vult minder zelf in. Hoe concreter je bent, hoe beter het resultaat.</p>
+<h3>Het doel</h3>
+<div class="tw"><table>
+<tr><th class="fout">Te vaag</th><th class="goed">Beter</th></tr>
+<tr><td>Maak een mooie urenapp.</td><td>Een pagina waarop ik klant, begintijd, eindtijd en pauze invul. Onder de lijst staat het totaal per klant.</td></tr>
+<tr><td>Zorg dat de uren kloppen.</td><td>Van 09:00 tot 17:30 met 30 minuten pauze is 8:00 uur. Van 22:00 tot 02:00 is 4:00 uur.</td></tr>
+<tr><td>Vang fouten af.</td><td>Is de pauze langer dan de werktijd, toon dan bij dat veld een melding die uitlegt waarom.</td></tr>
+<tr><td>Niet te ingewikkeld.</td><td>Geen accounts, geen server en geen facturen in deze versie.</td></tr>
+</table></div>
+<h3>De sessies</h3>
+<ul>
+<li>Elke sessie levert iets op dat al werkt.</li>
+<li>Goede volgorde: eerst het rekenwerk of de logica met tests, dan het scherm, dan opslaan en verwijderen, en als laatste de afwerking.</li>
+<li>3 tot 8 sessies is meestal genoeg, met 3 tot 10 criteria per sessie.</li>
+<li>Geef de laatste sessie <b>goedkeuring</b>, zodat jij het laatste woord hebt.</li>
+</ul>
+<h3 id="bestanden">Bestanden en context per sessie</h3>
+<p>Een plan zegt meestal goed <i>wat</i> er gebouwd moet worden, maar niet <i>waar</i> in de code. Het model gaat dan zoeken. In een proefrun van 232 stappen was 40% lezen en zoeken, en één bestand van 616 regels werd 30 keer gelezen. Geef daarom per sessie drie dingen mee. Ze zijn niet verplicht, maar ze schelen veel tijd.</p>
+<div class="tw"><table>
+<tr><th>Veld</th><th>In het venster Sessie bewerken</th><th>Wat NightShift ermee doet</th></tr>
+<tr><td><code>files</code></td><td>Bestanden van deze sessie</td><td>Het model ziet welke bestanden het moet maken of wijzigen, en laat andere bestanden met rust. Een lange lijst mag (tot 200), en een patroon ook, zoals <code>src/core/*.mjs</code> of <code>src/**</code> voor een hele map. NightShift toont de lijst per map.</td></tr>
+<tr><td><code>context</code></td><td>Context: elke beurt meegeven</td><td>Deze bestanden uit eerdere sessies krijgt het model elke ronde in de nieuwste versie. Een te lang bestand krijgt het als lijst van functies met regelnummers. Noem alleen wat echt nodig is, hoogstens 12, zonder patronen: deze bestanden kosten elke ronde ruimte in het geheugen van het model.</td></tr>
+<tr><td><code>max_lines</code></td><td>Maximaal aantal regels per codebestand</td><td>Wordt een codebestand groter, dan hoort het model dat meteen, met het advies een deel naar een nieuwe module te verplaatsen. Meestal 250 tot 300.</td></tr>
+</table></div>
+<p>Bij het inlezen van een plan waarschuwt NightShift als een sessie een contextbestand noemt dat geen eerdere sessie maakt, of als een criterium <code>file …</code> een bestand noemt dat niet bij de bestanden van die sessie staat.</p>
+<figure><img width="1920" height="1290" src="beelden/06-sessie-bewerken.webp" alt="Het venster Sessie bewerken met naam, sessiedoel, acceptatiecriteria en vinkjes"><figcaption>Zet elk criterium op een eigen regel. Met de knoppen eronder voeg je veelgebruikte criteria toe.</figcaption></figure>
+<h3>De criteria</h3>
+<div class="tw"><table>
+<tr><th class="fout">Zwak</th><th class="goed">Sterk</th></tr>
+<tr><td>De pagina werkt goed.</td><td><code>qa</code></td></tr>
+<tr><td>Er is een formulier.</td><td><code>dom / :: #uren-formulier input[name=klant]</code></td></tr>
+<tr><td>Er zijn tests.</td><td><code>test</code> en <code>coverage &gt;= 80</code></td></tr>
+<tr><td>model: Fouten worden afgevangen.</td><td><code>model: Een leeg veld toont een melding die uitlegt wat je moet invullen.</code></td></tr>
+</table></div>
+<h3 id="eindtests">Eigen eindtests meeleveren</h3>
+<p>In een startplan kun je met <code>profile.acceptance</code> je eigen tests meeleveren. NightShift vergrendelt ze. Het model mag ze niet veranderen: het moet de code zo maken dat ze slagen.</p>
+<p>Let op: tests zijn bijna altijd strenger dan je doel. Staat in je doel alleen "terug gaat één stand terug", terwijl de test precies controleert welke lijsten er daarna overblijven, dan moet het model raden. Het kan dan rondes lang dezelfde fout maken.</p>
+<div class="tw"><table>
+<tr><th class="fout">Te vaag naast een strenge test</th><th class="goed">Beter</th></tr>
+<tr><td>Terug en vooruit gaan één stand terug of vooruit.</td><td>Na a, b, c en twee keer terug is de stand a. Daarna vooruit geeft b. Een nieuwe wijziging wist alles wat vooruit lag.</td></tr>
+<tr><td>Ongeldige patronen verdwijnen uit de volgorde.</td><td>B, Z, 3, A wordt B, A. De volgorde blijft gelijk en dubbele plekken blijven staan. Een lege volgorde wordt A.</td></tr>
+</table></div>
+<p>NightShift helpt op twee momenten:</p>
+<ul>
+<li><b>Bij de start</b> vergelijkt NightShift je tests met je doel. Regels die alleen in de tests staan, zet het in <code>acceptance-rules.md</code> in de runmap. Het model krijgt ze in elke sessie mee. Neem ze over in je doel, dan gaat de volgende run sneller.</li>
+<li><b>Tijdens de run</b> faalt soms dezelfde eindtest twee rondes op rij. Dan zet NightShift in Chat een uitleg van die test, als bericht van NightShift. Dat gebeurt nooit twee keer voor dezelfde test, en hoogstens drie keer per sessie.</li>
+</ul>
+<p>Codex doet dit als je het hebt aangezet, anders het lokale model. De tests zelf veranderen nooit.</p>
+<p>Neem in elke sessie minstens één criterium op dat NightShift zelf kan meten. Een criterium dat begint met <code>model:</code> wordt door een AI beoordeeld, en die kan zich vergissen. Daarom telt zo'n criterium alleen als er een test is die precies dat gedrag uitprobeert via de echte code, bijvoorbeeld een browsertest die klikt en het resultaat controleert. De beoordelaar krijgt de bestanden van de sessie te zien, en ook de plekken elders in het project die ze gebruiken.</p>
+
+<h2 id="criteria">6. Alle criteria</h2>
+<p>De woorden vooraan bepalen hoe NightShift controleert. Alle andere zinnen beoordeelt het model.</p>
+<div class="tw"><table>
+<tr><th>Schrijf</th><th>Gecontroleerd wordt</th></tr>
+<tr><td><code>qa</code></td><td>Alles tegelijk: bouwen, tests en de controle in de browser.</td></tr>
+<tr><td><code>build</code></td><td>Het project laat zich bouwen.</td></tr>
+<tr><td><code>test</code></td><td>Alle tests slagen.</td></tr>
+<tr><td><code>coverage &gt;= 80</code></td><td>De tests raken minstens 80% van de code.</td></tr>
+<tr><td><code>route /contact/</code></td><td>De pagina bestaat en geeft geen fouten.</td></tr>
+<tr><td><code>file README.md</code></td><td>Het bestand bestaat.</td></tr>
+<tr><td><code>contains src/** :: localStorage</code></td><td>Een van deze bestanden bevat die tekst.</td></tr>
+<tr><td><code>notcontains **/*.html :: (?i)lorem ipsum</code></td><td>Geen enkel bestand bevat die tekst.</td></tr>
+<tr><td><code>dom / :: #melding</code></td><td>Dat onderdeel staat op de pagina.</td></tr>
+<tr><td><code>visible / :: canvas &gt;= 5%</code></td><td>Het onderdeel is echt zichtbaar op de schermafbeelding.</td></tr>
+<tr><td><code>design /</code></td><td>Geen meetbare ontwerpfouten, zoals te weinig contrast, overlap of afgekapte tekst.</td></tr>
+<tr><td><code>look / :: Is de tekst goed leesbaar?</code></td><td>Een model dat beelden kan lezen, beantwoordt de vraag.</td></tr>
+<tr><td><code>bytes / &lt;= 3 MiB</code></td><td>De pagina laadt niet meer dan dit.</td></tr>
+<tr><td><code>http GET /api/items 200</code></td><td>De draaiende app geeft dit antwoord.</td></tr>
+<tr><td><code>canvas /</code> en <code>webgl /</code></td><td>Er is een tekenvlak, of 3D-beeld dat klaar is met laden.</td></tr>
+<tr><td><code>acceptance</code></td><td>De vergrendelde eindtests slagen.</td></tr>
+<tr><td><code>check typecheck</code></td><td>Eén bepaalde controle uit het profiel slaagt.</td></tr>
+<tr><td><code>model: …</code></td><td>Het model beoordeelt je zin.</td></tr>
+</table></div>
+
+<h2 id="voorbeelden">7. Uitgewerkte voorbeelden</h2>
+<p>In de map <a href="voorbeelden/">voorbeelden</a> staan vijf startplannen. Zo'n plan heet een <b>bootstrap</b> en eindigt op <code>.nsboot.json</code>. Je kunt het openen met Kladblok.</p>
+<div class="tw"><table>
+<tr><th>Bestand</th><th>Wat je leert</th><th>Wat is er getest</th></tr>
+<tr><td><b>1-temperatuur-omrekenen</b><br>1 sessie</td><td>De kleinste volledige run.</td><td>Opdracht en sessie zijn echt gebouwd, in ruim 7 minuten. De startbestanden zijn daarna iets aangepast en apart getest.</td></tr>
+<tr><td><b>2-urenbriefje</b><br>4 sessies</td><td>Een webapp in logische stappen verdelen.</td><td>Plan en startbestanden. Niet helemaal gebouwd.</td></tr>
+<tr><td><b>3-woordteller-python</b><br>1 sessie</td><td>Een hulpprogramma zonder scherm.</td><td>Eerder op 14 december volledig gebouwd, alle 3 de criteria gehaald.</td></tr>
+<tr><td><b>4-bestaand-project-verbeteren</b><br>2 sessies</td><td>Werken aan iets wat al bestaat.</td><td>Alleen het plan. Vul eerst je eigen map in.</td></tr>
+<tr><td><b>0-leeg-sjabloon</b><br>2 sessies</td><td>Een eigen plan beginnen.</td><td>Plan en startbestanden. Vul eerst je eigen tekst in.</td></tr>
+</table></div>
+<h3>Een voorbeeld laden</h3>
+<ol>
+<li>Kies <b>＋ Project starten → Nieuw project bouwen → Bootstrap laden / importeren…</b></li>
+<li>Klik op <b>Bestand</b> en kies het bestand. Je kunt de tekst ook plakken bij <b>Plakken</b>.</li>
+<li>Bekijk de sessies en klik op <b>In het formulier laden</b>. Er start nog niets.</li>
+</ol>
+<figure><img width="1920" height="1290" src="beelden/04-bootstrap-plakken.webp" alt="Het tabblad Plakken met links het plan en rechts de melding Klaar om toe te voegen"><figcaption>NightShift controleert het plan meteen. Links staat de tekst, rechts wat erin zit.</figcaption></figure>
+
+<h3>Voorbeeld 2 uitgelegd: het urenbriefje</h3>
+<p>Een zelfstandige houdt bij hoelang er per klant is gewerkt. Zo is het werk verdeeld:</p>
+<div class="tw"><table>
+<tr><th>Sessie</th><th>Waarom op deze plek</th><th>Belangrijkste criteria</th></tr>
+<tr><td><b>1 · Rekenen met tijden</b></td><td>Eerst het rekenwerk, zonder scherm. Als dat klopt, kan de rest erop vertrouwen.</td><td><code>test</code>, <code>coverage &gt;= 80</code>, <code>file src/uren.mjs</code></td></tr>
+<tr><td><b>2 · Uren toevoegen en zien</b></td><td>Nu het scherm, dat het rekenwerk uit sessie 1 gebruikt.</td><td><code>qa</code>, <code>dom / :: #totalen</code>, <code>design /</code></td></tr>
+<tr><td><b>3 · Bewaren, verwijderen en terugzetten</b></td><td>Pas als toevoegen werkt, heeft bewaren zin.</td><td><code>contains src/** :: localStorage</code>, <code>dom / :: #ongedaan</code></td></tr>
+<tr><td><b>4 · Zelf proberen</b></td><td>Afwerken en op jou wachten.</td><td><code>file README.md</code>, <code>look / :: …</code>, goedkeuring aan</td></tr>
+</table></div>
+
+<h3>Voorbeeld 4 uitgelegd: een bestaand project</h3>
+<p>Twee dingen zijn anders dan bij een nieuw project:</p>
+<ul>
+<li>Je wijst je eigen map aan. NightShift werkt in een kopie, dus je origineel verandert pas als jij het resultaat overneemt.</li>
+<li>Je schrijft ook op wat <b>hetzelfde</b> moet blijven, zoals kleuren, teksten en adressen van pagina's. Vergeet je dat, dan kan het model dingen veranderen waar je tevreden over was.</li>
+</ul>
+
+<h3>Zo zit een startplan in elkaar</h3>
+<pre><code>{
+  "nsboot": 1,
+  "name": "Naam in de lijst",
+  "project": { "preset": "static-html" },
+  "profile": { "scaffold": { "command": "maakt de eerste bestanden" } },
+  "goal": "Het hele doel, voor alle sessies.",
+  "agent": { "hours": 2 },
+  "sessions": [
+    {
+      "name": "1 · Het eerste dat werkt",
+      "goal": "Wat er na deze sessie werkt.",
+      "files": ["index.html", "src/app.mjs"],
+      "max_lines": 300,
+      "criteria": ["qa", "file index.html"]
+    },
+    {
+      "name": "2 · Zelf bekijken",
+      "goal": "Loop alles na en repareer wat afwijkt.",
+      "context": ["src/app.mjs"],
+      "approval": true,
+      "criteria": ["qa", "file README.md"]
+    }
+  ]
+}</code></pre>
+<p>Voor een bestaande map laat je <code>profile.scaffold</code> weg en zet je het pad bij <code>project</code>: <code>"source": "C:\\Projecten\\mijn-website"</code>. Schrijf elke <code>\</code> dubbel. Alle velden staan in de README van NightShift, hoofdstuk 10.</p>
+
+<h2 id="llm">8. Een plan laten schrijven door ChatGPT of Claude</h2>
+<p>Voor grotere projecten is dit de makkelijkste manier.</p>
+<ol>
+<li>Open <b>Bootstrap laden / importeren…</b> en kies <b>Voorbeeld</b>.</li>
+<li>Typ kort wat je wilt. Bijvoorbeeld: "een quiz over vogels voor kinderen, met plaatjes en een score".</li>
+<li>Klik op <b>Kopieer voor een LLM</b> en plak de tekst in ChatGPT, Claude of Gemini. NightShift verstuurt zelf niets.</li>
+<li>Kopieer het hele antwoord en plak het bij <b>Plakken</b>.</li>
+<li>Staat er een foutmelding? Klik op <b>Kopieer fouten voor de LLM</b>, plak die in hetzelfde gesprek en probeer het nieuwe antwoord.</li>
+<li>Klik op <b>Toevoegen</b>. Het plan staat daarna ook op het startscherm, bij <b>Eigen startplannen</b>.</li>
+</ol>
+<figure><img width="1920" height="1290" src="beelden/03-bootstrap-kiezen.webp" alt="Het venster Bootstrap laden met de tabbladen Kiezen, Voorbeeld, Plakken en Bestand"><figcaption>Bij Kiezen staan ook de meegeleverde voorbeelden.</figcaption></figure>
+<div class="let"><b>Let op bij nieuwe projecten.</b> Zegt NightShift dat <code>project.source</code> ontbreekt, dan weet het plan niet waar het moet beginnen. Vraag de AI om <code>profile.scaffold</code> toe te voegen met de eerste bestanden.</div>
+
+<h2 id="bijsturen">9. Meekijken en bijsturen</h2>
+<p>Je mag het venster sluiten, want de run gaat door. Zet je pc alleen niet uit en laat hem niet in slaapstand gaan.</p>
+<div class="tw"><table>
+<tr><th>Tabblad</th><th>Wat je er doet</th></tr>
+<tr><td><b>Overzicht</b></td><td>Zien hoe ver de run is, het ochtendrapport lezen en het resultaat openen.</td></tr>
+<tr><td><b>Sessies &amp; beheer</b></td><td>Per sessie de criteria bekijken, goedkeuren of afwijzen, en vervolgwerk toevoegen.</td></tr>
+<tr><td><b>Resultaten</b></td><td>Per cyclus zien welke controles slaagden, met schermafbeeldingen.</td></tr>
+<tr><td><b>Chat</b></td><td>Feedback geven of Codex iets vragen. Een schermafbeelding plak je met Ctrl+V.</td></tr>
+<tr><td><b>Live logboek</b></td><td>Meelezen met alles wat er gebeurt. Links staat ook Diagnose: uitzoeken waarom iets traag gaat of vastloopt.</td></tr>
+</table></div>
+<figure><img width="1920" height="1290" src="beelden/12-resultaten-controles.webp" alt="Het tabblad Resultaten met een tabel van cycli en de uitkomst van tests, browser, criteria en review"><figcaption>Zie je een rij 0? Dat is de meting vooraf. Die mag rood zijn, want dan is er nog niets gebouwd.</figcaption></figure>
+<h3>Feedback geven</h3>
+<ul>
+<li><b>Normaal</b>: het model leest je bericht vóór de volgende stap.</li>
+<li><b>Kritiek — nu ingrijpen</b>: de cyclus stopt veilig en begint opnieuw met jouw opmerking.</li>
+<li><b>Info — volgende cyclus</b>: geen haast.</li>
+</ul>
+<p>Een bericht blijft in het geheugen van het model tot het model het afrondt, of tot jij in Chat <code>/klaar F3</code> typt. F3 is het nummer van het bericht. Met <code>/feedback</code> zie je wat er nog openstaat en met <code>/heropen F3</code> open je een bericht opnieuw. Sluit je zelf geen berichten af, dan gebeurt dit:</p>
+<ul>
+<li>Na het afronden van een sessie sluit NightShift zijn eigen uitleg bij die sessie af.</li>
+<li>Jouw berichten blijven open, maar krijgen een markering: "gegeven tijdens de afgeronde sessie …". Het model kijkt dan eerst of het bericht nog geldt.</li>
+</ul>
+<p>Sluit zelf berichten af die alleen over één sessie gingen. Anders leest het model ze elke ronde opnieuw.</p>
+<figure><img width="1920" height="1290" src="beelden/13-chat.webp" alt="Het tabblad Chat met onderaan het berichtveld, de soort vraag en de prioriteit"><figcaption>Rechtsonder kies je of het een vraag of feedback is, en hoe dringend het is.</figcaption></figure>
+<h3>Goedkeuren of afwijzen</h3>
+<p>Wacht een sessie op jou, open dan eerst de preview en probeer het resultaat uit. Kies bij <b>Sessies &amp; beheer</b> voor <b>Goedkeuren</b> of <b>Afwijzen</b>. Schrijf bij afwijzen precies wat je zag en wat je verwachtte: "Op mijn telefoon valt het menu over de titel" helpt meer dan "ziet er niet goed uit".</p>
+
+<h2 id="resultaat">10. Het resultaat gebruiken</h2>
+<ol>
+<li><b>Bekijk het zelf.</b> Klik op <b>Preview openen</b> en probeer alles, ook lege velden en onzin-invoer. Een geslaagde controle is geen garantie.</li>
+<li><b>Nieuw project?</b> Kies <b>Kopiëren naar nieuwe map…</b>. Doe dit voordat je de run verwijdert.</li>
+<li><b>Bestaand project?</b> Kies <b>Overnemen in doelmap…</b>. NightShift maakt eerst een back-up en probeert het uit op een kopie. Met <b>Terugzetten…</b> draai je het terug.</li>
+<li><b>Nog niet goed?</b> Beschrijf bij <b>Sessies &amp; beheer</b> wat beter moet en klik op <b>Laat Codex vervolgsessies maken</b>.</li>
+</ol>
+<figure><img width="1920" height="1290" src="beelden/11-sessies-en-beheer.webp" alt="Het tabblad Sessies en beheer met het veld voor projectfeedback en de afgeronde sessie"><figcaption>Vervolgwerk bouwt verder op het resultaat van deze run.</figcaption></figure>
+
+<h2 id="instellingen">11. Belangrijke instellingen</h2>
+<div class="tw"><table>
+<tr><th>Instelling</th><th>Waar</th><th>Advies</th></tr>
+<tr><td><b>Context</b></td><td>Model, tools en rechten</td><td>65.536. Past dat niet in je videogeheugen, kies dan een kleiner model of een lagere context.</td></tr>
+<tr><td><b>Vision-model</b></td><td>A · Hoofdmodel</td><td>Laat op <b>Hoofdmodel zelf</b> staan als je hoofdmodel afbeeldingen kan bekijken. Kies alleen een ander model als dat niet zo is. Op 16 GB passen geen twee modellen tegelijk, dus dan wisselt NightShift bij elke screenshot, en dat kost een paar seconden.</td></tr>
+<tr><td><b>Wat de hulp mag</b></td><td>D · Hulp bij vastlopen</td><td>Alleen advies is het veiligst. Zelf repareren in de projectmap lost vastlopers het snelst op. Zie <a href="#codex-toegang">Wat de hulp mag</a>.</td></tr>
+<tr><td><b>Werkorders per sessie</b></td><td>D · Hulp bij vastlopen</td><td>2 voor kleine projecten, 5 of 6 voor een grotere webapp. Meer werkorders kosten meer Codex-tegoed.</td></tr>
+<tr><td><b>Codex-limiet</b></td><td>Instellingen → Meer over de hulp</td><td>Bewaart een deel van je tegoed. Staat hij op 10%, dan stelt NightShift geen nieuwe Codex-vraag meer zodra er 10% of minder over is. De run gaat lokaal verder.</td></tr>
+<tr><td><b>Nachtmodus</b></td><td>4 · Controleren en starten</td><td>Doorwerken zonder op jou te wachten: sessies die alle criteria halen, worden automatisch goedgekeurd. Standaard 8 uur; je stelt de duur zelf in bij <b>Uren in Nachtmodus</b> (een geladen startplan vult zijn eigen uren in).</td></tr>
+<tr><td><b>Max. uren</b></td><td>Looptijd en rechten</td><td>1 tot 3 uur voor iets kleins. De run stopt eerder als alles klaar is.</td></tr>
+<tr><td><b>Hulpen en accounts</b></td><td>Instellingen → Als een sessie vastzit</td><td>Zet aan wie mag helpen en in welke volgorde. Hier zie je per account ook de limieten. Zie <a href="#codex-toegang">Wat de hulp mag</a>.</td></tr>
+<tr><td><b>Snelle controle na elke wijziging</b></td><td>Instellingen → Runs</td><td>Laat aan. Het model hoort dan meteen als een bestand niet meer klopt, in plaats van na een hele ronde.</td></tr>
+<tr><td><b>Werkorder één keer hergebruiken</b></td><td>Instellingen → Meer over de hulp</td><td>Laat aan. Spaart Codex-tegoed als een sessie goed vooruitgaat.</td></tr>
+<tr><td><b>MCP-tools</b></td><td>C · MCP-tools</td><td>Extra hulpmiddelen, zoals zoeken op internet. Laat ze uit als je ze niet nodig hebt.</td></tr>
+</table></div>
+<figure><img width="1920" height="1290" src="beelden/35-instellingen-01-meer-over-de-hulp.webp" alt="Instellingen, onderdeel Meer over de hulp, met beurten, werkorders en Codex-modellen"><figcaption>Onder <b>Meer over de hulp</b> stel je beurten, werkorders en Codex-tegoed in. Klik daarna op Opslaan.</figcaption></figure>
+
+<h3 id="codex-toegang">Wat de hulp mag als een sessie vastzit</h3>
+<p>In Mission Control staat dit bovenaan bij <b>Instellingen → Als een sessie vastzit</b> (standaard voor nieuwe runs) en bij <b>Project starten → D · Hulp bij vastlopen</b> (alleen deze run). Je ziet in één regel wie er helpt, bijvoorbeeld <i>Lokaal model → Codex zakelijk → Claude Code</i>.</p>
+<p><b>Meerdere hulpen.</b> Zet aan wie mag helpen en zet ze met ▲ ▼ in volgorde: Codex zakelijk, Codex privé (je tweede ChatGPT-account) en Claude Code. De volgende hulp neemt het over als de vorige aan zijn limiet zit, niet is ingelogd, zijn beurten op heeft of een beurt niets oplevert. Staat er <b>Niet ingelogd</b> of <b>Login verlopen</b>, klik dan op <b>Inloggen</b>: er opent een venster waarin je zelf inlogt. Het scherm ziet daarna vanzelf dat het gelukt is; anders klik je op <b>Vernieuwen</b>. Gemini en DeepSeek staan er al in, maar kun je nog niet gebruiken.</p>
+<p><b>Meer accounts.</b> Heb je meerdere ChatGPT- of Claude-abonnementen? Kies onder de lijst bij <b>Account toevoegen</b> ChatGPT of Claude, geef een naam en klik op <b>Toevoegen</b>. Klik daarna op <b>Inloggen</b>, log in met dat account en vink het aan. Met ✕ verwijder je een toegevoegd account, inclusief de login op deze pc. Bij elk account zie je welk e-mailadres en abonnement gekoppeld is. Staat er <i>Zelfde account als …</i>, dan gebruiken twee hulpen hetzelfde account en dus één limiet: ontkoppel er één en log in met een ander account.</p>
+<p><b>Limieten.</b> Bij elk ChatGPT-account zie je het 5-uursvenster en de weeklimiet: hoeveel procent er over is en wanneer het weer vol is. Eén mailadres kan meerdere abonnementen hebben, bijvoorbeeld een Team-werkruimte en een eigen Plus; dat zijn aparte accounts met elk hun eigen limieten. Bij inloggen met een ChatGPT-account krijg je een link en een code: open de link in een privévenster (Ctrl+Shift+N) en kies daar het juiste account of de juiste werkruimte. Claude Code geeft zijn limieten door via de Night Shift-statusregel: na elke vraag in Claude Code ziet Mission Control het 5-uursvenster en de week, met hoe oud de cijfers zijn. Staat er nog <i>Limieten: nog niet bekend</i>, start dan een nieuwe Claude Code-sessie (in de terminal: <code>claude</code>) en stel één vraag; klik daarna op <b>Vernieuwen</b>.</p>
+<p>Beurten, werkorders, het Codex-tegoed, de modellen en het pad staan ingeklapt onder <b>Meer over de hulp</b>.</p>
+<div class="tw"><table>
+<tr><th>Keuze</th><th>Wat er gebeurt</th><th>Wanneer kiezen</th></tr>
+<tr><td><b>Alleen advies</b> (standaard)</td><td>Codex leest de code en schrijft een herstelplan. Het lokale model voert het uit.</td><td>Als je wilt dat Codex niets aanraakt.</td></tr>
+<tr><td><b>Zelf repareren in de projectmap</b></td><td>Codex past zelf bestanden aan en draait zijn eigen controles, alleen in de projectmap en zonder internet.</td><td>Als het lokale model het advies niet goed uitvoert. Dit lost vastlopers het snelst op.</td></tr>
+<tr><td><b>Volledige toegang</b></td><td>Codex werkt zonder sandbox en zonder vragen, met toegang tot heel je pc en internet.</td><td>Alleen op een pc waar je Codex volledig vertrouwt.</td></tr>
+</table></div>
+<p>De tabel beschrijft Codex. Voor <b>Claude Code</b> betekent <i>Zelf repareren in de projectmap</i>: bestanden aanpassen en alleen test- en buildcommando's draaien. Claude Code heeft op Windows geen afgeschermde omgeving; die stand beperkt wat het mag doen, niet welke mappen het kan zien.</p>
+<p>Kan de hulp zelf repareren, dan begint hij meteen bij de <b>tweede poging</b> van een geparkeerde sessie. Elke hulp springt hoogstens het ingestelde aantal keer per sessie bij (standaard <b>3</b>). Levert een beurt geen enkel extra criterium op, dan is de volgende hulp in je lijst aan de beurt; is er geen volgende, dan werkt het lokale model alleen verder. Gebeurt dat steeds, dan is de eis meestal onduidelijk of vraagt een test iets onmogelijks. Dat zie je terug in het verslag.</p>
+<p>Soms is Codex klaar met zijn werk maar sluit het niet af. Verandert het verslag van Codex 60 seconden niet meer, dan sluit NightShift Codex af en telt de beurt als klaar. Bij de tijdgrens sluit NightShift Codex en alles wat Codex zelf startte.</p>
+<p>Het lokale model mag het werk van Codex niet kapotmaken. Na een Codex-beurt onthoudt NightShift welke tests slagen. Valt het lokale model daarna terug (minder criteria, of een test die na Codex slaagde faalt nu), dan zet NightShift de bestanden automatisch terug naar de stand van Codex.</p>
+<p>In elke stand controleert NightShift het resultaat daarna zelf: wijzigingen aan beschermde bestanden en eindtests worden teruggedraaid, en de eindtests en de browsercontrole bepalen of het goed is. In het overzicht vóór de start zie je welke keuze geldt, bijvoorbeeld <i>Codex repareert zelf met VOLLEDIGE toegang op deze pc</i>.</p>
+
+<h3>NightShift Intelligence (NIE)</h3>
+<p>Bij <b>Instellingen › NightShift Intelligence (NIE)</b> kies je de stand voor nieuwe runs:</p>
+<ul><li><b>Uit</b>: NightShift werkt zoals altijd.</li><li><b>Alleen meekijken</b>: NightShift legt vast wat er gebeurt, maar stuurt het model niet.</li><li><b>Meekijken en helpen</b>: het model krijgt elke cyclus ook de code die bij de open fouten hoort, en wat eerdere runs van hetzelfde project leerden. In het livelog zie je dan regels als <i>NIE: 4 codestukken en 1 herinneringen meegegeven</i>.</li></ul>
+<p>Modelkeuze staat in elke stand uit.</p>
+<p>Wat NIE heeft vastgelegd zie je op de pagina <b>Intelligence</b> in de linkerbalk. Staat er <i>onbekend</i>, dan is er nog niets vastgelegd. Onder <b>Beheer</b> kun je geheugen intrekken of wissen, een model vastzetten en beleid goedkeuren of terugzetten. Dat kan alleen jij, in dit venster, en niet terwijl er een run loopt. Valt een NIE-onderdeel tijdens een run uit, dan staat in het overzicht <i>NIE werkt beperkt</i>; de run gaat gewoon door.</p>
+
+<h2 id="problemen">12. Problemen oplossen</h2>
+<div class="tw"><table>
+<tr><th>Wat je ziet</th><th>Wat je doet</th></tr>
+<tr><td>De startknop is grijs</td><td>Lees de rode regels erboven. Vaak staat het vinkje voor downloads nog uit of is er geen model gekozen.</td></tr>
+<tr><td>Docker reageert niet</td><td>Open Docker Desktop en wacht op <b>Engine running</b>.</td></tr>
+<tr><td>Het model staat niet in de lijst</td><td>Controleer of Ollama draait en haal het model op met <code>ollama pull</code>.</td></tr>
+<tr><td>De pc wordt traag of loopt vast</td><td>Sluit games, emulators en zware programma's. Zorg ook voor vrije ruimte op C:, want Windows gebruikt die als extra geheugen.</td></tr>
+<tr><td>Codex is niet gevonden of niet ingelogd</td><td>Voer <code>codex login</code> uit, of klik bij <b>Instellingen → Als een sessie vastzit</b> op <b>Inloggen</b>. Klik daarna onder <b>Meer over de hulp</b> op <b>Versie controleren</b>.</td></tr>
+<tr><td>Codex-limiet bereikt</td><td>Geen actie nodig, de run gaat lokaal verder. Linksonder zie je wanneer je tegoed terugkomt.</td></tr>
+<tr><td><b>geblokkeerd</b></td><td>Er is iets nodig wat het model niet zelf kan. Lees de melding in Overzicht, los het op en klik op <b>Verdergaan</b> als die knop er staat. Anders start je een nieuwe run.</td></tr>
+<tr><td><b>onderbroken</b></td><td>Klik op <b>Verdergaan met deze run</b>. Afgeronde sessies blijven staan.</td></tr>
+<tr><td>Een sessie komt niet vooruit</td><td>Meestal is de sessie te groot of een criterium onduidelijk. Splits de sessie of geef feedback in Chat.</td></tr>
+<tr><td>Een sessie faalt steeds op dezelfde eindtest</td><td>Lees de uitleg van NightShift in Chat en in <code>acceptance-rules.md</code>. Klopt die uitleg niet met wat je bedoelt, stuur dan zelf de juiste regel als kritieke feedback. Zet de regel daarna in je doel. Zie <a href="#eindtests">Eigen eindtests meeleveren</a>.</td></tr>
+<tr><td>Een plan wordt geweigerd bij plakken</td><td>Klik op <b>Kopieer fouten voor de LLM</b>. Zie <a href="#llm">hoofdstuk 8</a>.</td></tr>
+<tr><td>Een ouder plan zegt dat de bronmap niet bestaat</td><td>De map is verplaatst of verwijderd. Kies zelf een map bij 1 · Project.</td></tr>
+</table></div>
+
+<h2 id="grenzen">13. Wat het niet goed kan</h2>
+<ul>
+<li><b>Het model maakt fouten en ziet ze niet altijd.</b> In onze metingen vond de eindcontrole zonder Codex wel de grootste fout, maar niet de kleinere. Codex vond die wel.</li>
+<li><b>De eindcontrole zonder Codex duurt langer.</b> Ongeveer 7 tot 13 minuten voor een kleine pagina. Met Codex is dat minder dan een minuut.</li>
+<li><b>Grote projecten zijn niet in één keer af.</b> Een receptenapp met zes sessies kwam tot vier afgeronde sessies. Eén daarvan sloot de gebruiker zelf af met 4 van de 5 criteria.</li>
+<li><b>Accounts, betalingen en online opslag</b> zijn nog niet met succes getest. Er is geen toegang tot wachtwoorden of betaalde diensten.</li>
+<li><b>NightShift zet niets online.</b> Een website publiceren doe je zelf.</li>
+<li><b>Eén run tegelijk.</b> Andere runs wachten in de wachtrij.</li>
+<li><b>De lijst met functies is een schatting.</b> NightShift herkent functies aan de schrijfwijze en voert niets uit. Ongebruikelijk geschreven code kan ontbreken; het model kan dan nog steeds zoeken.</li>
+<li><b>Een keuring is een korte test.</b> Ze laat zien of een model het formaat en de wijzigingen aankan, niet hoe goed het een groot project bouwt.</li>
+</ul>
+
+<h2 id="mappen">14. Mappen en veiligheid</h2>
+<p>Tijdens de installatie kies je een hoofdmap. Daarin staat:</p>
+<div class="tw"><table>
+<tr><th>Map</th><th>Inhoud</th></tr>
+<tr><td><code>Launcher\</code></td><td>Het programma.</td></tr>
+<tr><td><code>NightShift\Runs\</code></td><td>Elke run in een eigen map. Het gebouwde resultaat staat in <code>candidate</code>.</td></tr>
+<tr><td><code>NightShift\bootstraps\</code></td><td>Plannen die je zelf hebt geplakt.</td></tr>
+</table></div>
+<p>In de map van een run zijn deze bestanden handig: <code>MORNING-REPORT.md</code> is de samenvatting, <code>goal-check.json</code> de eindcontrole en <code>nightshift.log</code> het volledige logboek.</p>
+<ul>
+<li>Gemaakte code draait in Docker, afgesloten van je eigen bestanden. Internet staat daar standaard uit.</li>
+<li>NightShift is alleen bereikbaar vanaf je eigen pc.</li>
+<li>Gebruik je Codex of Claude Code, dan gaan je opdracht en delen van je code naar OpenAI of Anthropic. Zonder hulp doet het model op je eigen pc al het werk. Plak je een plan-vraag zelf in ChatGPT, Claude of Gemini, dan gaat alleen die tekst naar die dienst.</li>
+<li>Zet nooit wachtwoorden of sleutels in een opdracht, plan of chat.</li>
+<li>Met <b>Direct in deze projectmap werken</b> is er geen kopie. Maak dan eerst zelf een back-up.</li>
+</ul>
+
+<h2 id="woorden">15. Woordenlijst</h2>
+<div class="tw"><table>
+<tr><th>Woord</th><th>Betekenis</th></tr>
+<tr><td>Bootstrap</td><td>Startplan: één bestand met doel, instellingen en sessies.</td></tr>
+<tr><td>Codex</td><td>De programmeerhulp van OpenAI. Maakt plannen en werkorders, en springt bij als een sessie vastzit.</td></tr>
+<tr><td>Context</td><td>Hoeveel tekst het model tegelijk kan onthouden.</td></tr>
+<tr><td>Criterium</td><td>Een eis waaraan een sessie moet voldoen.</td></tr>
+<tr><td>Cyclus</td><td>Eén ronde van werken en controleren.</td></tr>
+<tr><td>Docker</td><td>Programma dat code in een afgesloten omgeving draait.</td></tr>
+<tr><td>Eindcontrole</td><td>De vergelijking van het resultaat met je oorspronkelijke opdracht, aan het eind van de run.</td></tr>
+<tr><td>Eindtests</td><td>Tests die jij meelevert en die het model niet mag veranderen.</td></tr>
+<tr><td>Hulp</td><td>Een sterker model (Codex of Claude Code) dat bijspringt als een sessie vastzit.</td></tr>
+<tr><td>Kandidaat</td><td>Het resultaat zolang jij het nog niet hebt overgenomen.</td></tr>
+<tr><td>Keuring</td><td>Korte test van een model op de pagina Modellen: wat het echt kan, en met welke instellingen NightShift het gebruikt.</td></tr>
+<tr><td>LoRA</td><td>Een kleine uitbreiding die een model beter maakt in één soort werk. Optioneel.</td></tr>
+<tr><td>MCP</td><td>Een manier om extra hulpmiddelen aan het model te koppelen. Optioneel.</td></tr>
+<tr><td>Ollama</td><td>Programma dat AI-modellen op je eigen pc draait.</td></tr>
+<tr><td>Parkeren</td><td>Een sessie die vastloopt even overslaan en later nog één keer proberen.</td></tr>
+<tr><td>Profiel</td><td>Het soort project, zoals website of Python-programma. Bepaalt hoe er gebouwd en getest wordt.</td></tr>
+<tr><td>QA</td><td>De kwaliteitscontrole: bouwen, testen en bekijken in een browser.</td></tr>
+<tr><td>Regelanker</td><td>Een regelnummer met een kort kenmerk, zoals <code>12#kq</code>. Het model wijst daarmee regels aan die het wil vervangen.</td></tr>
+<tr><td>Run</td><td>Eén opdracht van begin tot eind.</td></tr>
+<tr><td>Scaffold</td><td>De eerste, bijna lege bestanden van een nieuw project.</td></tr>
+<tr><td>Werkorder</td><td>De aanwijzingen voor één cyclus, meestal van Codex.</td></tr>
+</table></div>
+
+<h2 id="snelkaart">16. Snelkaart</h2>
+<h3>Voor je start</h3>
+<ul>
+<li>Docker en Ollama draaien. Games en emulators zijn dicht.</li>
+<li>In het doel staan voorbeelden met echte getallen of teksten.</li>
+<li>Elk deel van je opdracht staat in een criterium.</li>
+<li>De laatste sessie wacht op je goedkeuring, of de Nachtmodus staat aan.</li>
+<li>Gebruik je Codex: het staat aan en er is tegoed.</li>
+</ul>
+<h3>Tijdens de run</h3>
+<ul>
+<li>Laat de pc aan. Het venster mag dicht.</li>
+<li>Iets mis? Chat → <b>Kritiek — nu ingrijpen</b>.</li>
+</ul>
+<h3>Na afloop</h3>
+<ul>
+<li>Open de preview en probeer alles zelf, ook verkeerde invoer.</li>
+<li>Kopieer of neem het resultaat over voordat je de run verwijdert.</li>
+</ul>
+
+<h2 id="nieuw">17. Nieuw op 18 december</h2>
+<h3>Het logboek leegmaken</h3>
+<p>Open <b>Live logboek</b> en klik op <b>Leegmaken</b>. Oude regels verdwijnen uit beeld en je ziet alleen wat er nieuw bij komt. Het logboek zelf blijft bewaard. Met <b>Oude tonen</b> haal je alles terug.</p>
+<h3>Een API als hulp</h3>
+<p>Naast Codex en Claude Code kan nu ook een betaalde API helpen. Ga naar <b>Instellingen</b> → <b>Als een sessie vastzit</b>. Kies bij Account toevoegen voor <b>OpenAI-compatibele API</b>, vul de gegevens in, test de verbinding, vink hem aan en sla op. De API helpt pas als al je aangevinkte Codex-accounts op zijn. Stel een budget in: je betaalt per verzoek.</p>
+<h3>Wie schrijft de code?</h3>
+<p>Standaard schrijft je lokale model de code. De hulp zoekt uit wat er mis is en geeft een werkbrief. Wil je dat de hulp zelf repareert, kies dan <b>De hulp repareert zelf</b>.</p>
+<h3>Vastlopen gaat nu anders</h3>
+<ul>
+<li>Na twee dezelfde fouten moet het model een andere aanpak kiezen.</li>
+<li>Werkt een testbestand niet, dan tellen de andere controles gewoon door.</li>
+<li>Ging iets stuk dat eerder werkte, dan zet NightShift de goede versie terug.</li>
+<li>Lukt een sessie echt niet, dan gaat de run door met de andere sessies.</li>
+</ul>
+<h3>Een gestopte run verder laten gaan</h3>
+<p>Een run die je zelf stopt, gaat niet vanzelf verder. Open de run en klik rechtsboven op <b>Verdergaan met deze run</b>.</p>
+
+<h2 id="schermen">18. Alle schermen</h2>
+<p>De beelden tonen een voorbeeldrun en een grote run die is stilgezet. Accounts en koppelingen zijn hier leeg; op jouw pc staan daar je eigen gegevens.</p>
+<h3>Een project starten</h3>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/01-project-starten.webp" alt="Scherm: Project starten"><figcaption><b>Project starten.</b> Kies hier wat je wilt doen. Onderaan staan je eigen startplannen en eerdere projecten.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/02-a-bestaande-map.webp" alt="Scherm: Bestaande map analyseren"><figcaption><b>Bestaande map analyseren.</b> Kies een onderzoeksvraag en je map. Je eigen bestanden blijven zoals ze zijn.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/02-nieuw-project.webp" alt="Scherm: Nieuw project bouwen"><figcaption><b>Nieuw project bouwen.</b> Kies een template of schrijf zelf je doel.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/02-c-applicatiepakket.webp" alt="Scherm: Applicatiepakket analyseren"><figcaption><b>Applicatiepakket analyseren.</b> Onderzoek een APK, EXE of ander pakket. Het programma wordt niet gestart.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/02-d-website.webp" alt="Scherm: Online website analyseren"><figcaption><b>Online website analyseren.</b> Vul een openbaar adres in. NightShift leest één pagina als tekst.</figcaption></figure>
+<h3>Een startplan laden</h3>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/03-bootstrap-kiezen.webp" alt="Scherm: Kiezen"><figcaption><b>Kiezen.</b> Je eigen plannen en de meegeleverde voorbeelden.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/03-bootstrap-voorbeeld-voor-llm.webp" alt="Scherm: Voorbeeld"><figcaption><b>Voorbeeld.</b> Een uitleg om in ChatGPT of Claude te plakken, zodat die een plan schrijft.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/04-bootstrap-plakken.webp" alt="Scherm: Plakken"><figcaption><b>Plakken.</b> Plak het antwoord. Rechts zie je meteen of het plan klopt.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/03-bootstrap-bestand.webp" alt="Scherm: Bestand"><figcaption><b>Bestand.</b> Blader door je pc en dubbelklik op een startplan.</figcaption></figure>
+<h3>Het formulier</h3>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/05-sessieplan.webp" alt="Scherm: Sessieplan"><figcaption><b>Sessieplan.</b> De sessies van je project, met de knoppen om ze te verplaatsen of te bewerken.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/06-sessie-bewerken.webp" alt="Scherm: Sessie bewerken"><figcaption><b>Sessie bewerken.</b> Naam, doel, criteria en bestanden van één sessie.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/07-model-tools-rechten.webp" alt="Scherm: Model, tools en rechten"><figcaption><b>Model, tools en rechten.</b> Kies het lokale model en hoeveel het kan onthouden (context).</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/07-model-deel-d.webp" alt="Scherm: Hulp, looptijd en rechten"><figcaption><b>Hulp, looptijd en rechten.</b> Hulp bij vastlopen, het aantal uren en wat het model mag.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/08-controleren-en-starten.webp" alt="Scherm: Controleren en starten"><figcaption><b>Controleren en starten.</b> Zet het vinkje voor downloads aan. Staan er geen fouten, dan kun je starten.</figcaption></figure>
+<h3>Een run bekijken</h3>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/10-overzicht.webp" alt="Scherm: Overzicht"><figcaption><b>Overzicht.</b> De stand, de mappen en de preview.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/10-ochtendrapport.webp" alt="Scherm: Ochtendrapport"><figcaption><b>Ochtendrapport.</b> Een korte samenvatting van de run.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/11-sessies-en-beheer.webp" alt="Scherm: Sessies &amp; beheer"><figcaption><b>Sessies &amp; beheer.</b> Alle sessies, je feedback en vervolgwerk.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/11-sessie-details.webp" alt="Scherm: Sessiedetails"><figcaption><b>Sessiedetails.</b> Per criterium: gehaald of niet, en waarom.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/11-vervolgsessie-uit-bootstrap.webp" alt="Scherm: Vervolgsessies uit een startplan"><figcaption><b>Vervolgsessies uit een startplan.</b> Voeg sessies uit een ander plan toe.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/12-resultaten-controles.webp" alt="Scherm: Resultaten: kwaliteitscontroles"><figcaption><b>Resultaten: kwaliteitscontroles.</b> Per cyclus de tests, de browsercontrole en de gewijzigde bestanden.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/12-resultaten-screenshots.webp" alt="Scherm: Resultaten: screenshots"><figcaption><b>Resultaten: screenshots.</b> Beelden van je pagina op computer en telefoon.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/13-chat.webp" alt="Scherm: Chat"><figcaption><b>Chat.</b> Stel een vraag of geef feedback.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/20-run-gestopt-overzicht.webp" alt="Scherm: Een gestopte run"><figcaption><b>Een gestopte run.</b> Klik rechtsboven op <b>Verdergaan met deze run</b>.</figcaption></figure>
+<h3>Live logboek en diagnose</h3>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/21-live-logboek.webp" alt="Scherm: Live logboek"><figcaption><b>Live logboek.</b> Alles wat er gebeurt. Filter op soort, of zoek op een woord.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/22-modelstream.webp" alt="Scherm: Modelstream"><figcaption><b>Modelstream.</b> Wat het model op dit moment schrijft.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/23-health.webp" alt="Scherm: Health"><figcaption><b>Health.</b> Waarschuwingen, zoals een model dat in een kring loopt.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/24-codex.webp" alt="Scherm: Codex"><figcaption><b>Codex.</b> Alle vragen aan en antwoorden van de hulp.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/25-microtaken.webp" alt="Scherm: Microtaken"><figcaption><b>Microtaken.</b> De kleine stappen, en welke echt bewezen zijn.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/26-mcp-diagnose.webp" alt="Scherm: MCP-diagnose"><figcaption><b>MCP-diagnose.</b> Welke koppelingen werken en gebruikt zijn.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/27-trace.webp" alt="Scherm: Trace"><figcaption><b>Trace.</b> Waarom een bestand gewijzigd is.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/28-modellen-en-prestaties.webp" alt="Scherm: Modellen &amp; prestaties"><figcaption><b>Modellen &amp; prestaties.</b> Snelheid, tokens en waar de tijd heen gaat.</figcaption></figure>
+<h3>Modellen en koppelingen</h3>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/30-modellen.webp" alt="Scherm: Modellen"><figcaption><b>Modellen.</b> Je modellen en wie welk werk doet.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/30-modellen-zoeken.webp" alt="Scherm: Modellen zoeken"><figcaption><b>Modellen zoeken.</b> Zoek op Hugging Face. NightShift schat of het model op je pc past.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/31-lora.webp" alt="Scherm: LoRA"><figcaption><b>LoRA.</b> Specialisten die je aan een model toevoegt.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/31-lora-zoeken.webp" alt="Scherm: LoRA zoeken"><figcaption><b>LoRA zoeken.</b> Zoek en installeer een specialist.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/32-mcp.webp" alt="Scherm: MCP: mijn koppelingen"><figcaption><b>MCP: mijn koppelingen.</b> De hulpmiddelen die een run mag gebruiken.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/32-mcp-zoeken.webp" alt="Scherm: MCP: zoeken en installeren"><figcaption><b>MCP: zoeken en installeren.</b> Vaste versies die NightShift kent.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/33-analyse-engine.webp" alt="Scherm: Analyse-engine"><figcaption><b>Analyse-engine.</b> REA en Ghidra, om programma's zonder broncode te onderzoeken.</figcaption></figure>
+<h3>Intelligence</h3>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence.webp" alt="Scherm: Intelligence"><figcaption><b>Intelligence.</b> Wat NightShift van eerdere runs onthoudt. In dit voorbeeld staat het uit.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-01-cortex.webp" alt="Scherm: Cortex"><figcaption><b>Cortex.</b> De index van je projectcode.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-02-geheugen.webp" alt="Scherm: Geheugen"><figcaption><b>Geheugen.</b> Hoeveel er is onthouden.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-03-nexus.webp" alt="Scherm: Nexus"><figcaption><b>Nexus.</b> Het register van modellen en keuzes.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-04-evolution.webp" alt="Scherm: Evolution"><figcaption><b>Evolution.</b> Voorstellen om regels te verbeteren.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-05-gebeurtenissen.webp" alt="Scherm: Gebeurtenissen"><figcaption><b>Gebeurtenissen.</b> De laatste gebeurtenissen.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-06-geheugen-beheren.webp" alt="Scherm: Geheugen beheren"><figcaption><b>Geheugen beheren.</b> Iets bekijken, intrekken of wissen.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-07-modelkeuze.webp" alt="Scherm: Modelkeuze"><figcaption><b>Modelkeuze.</b> Een model vastzetten voor een soort taak.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-08-beleid.webp" alt="Scherm: Beleid"><figcaption><b>Beleid.</b> De stand kiezen of terugzetten.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/34-intelligence-09-auditlog.webp" alt="Scherm: Auditlog"><figcaption><b>Auditlog.</b> Wie wat wanneer wijzigde.</figcaption></figure>
+<h3>Instellingen</h3>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/35-instellingen.webp" alt="Scherm: Instellingen"><figcaption><b>Instellingen.</b> De algemene instellingen.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/36-hulp-als-een-sessie-vastzit.webp" alt="Scherm: Als een sessie vastzit"><figcaption><b>Als een sessie vastzit.</b> Wie helpt, in welke volgorde, en wat de hulp mag.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/37-api-account-toevoegen.webp" alt="Scherm: Een API toevoegen"><figcaption><b>Een API toevoegen.</b> Voor OpenAI, DeepSeek, OpenRouter of een eigen server.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/35-instellingen-01-meer-over-de-hulp.webp" alt="Scherm: Meer over de hulp"><figcaption><b>Meer over de hulp.</b> Aantal beurten, werkorders en Codex-tegoed.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/35-instellingen-02-nightshift-intelligence-nie.webp" alt="Scherm: NightShift Intelligence"><figcaption><b>NightShift Intelligence.</b> Uit, meekijken of helpen.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/35-instellingen-03-health-drempels.webp" alt="Scherm: Health-drempels"><figcaption><b>Health-drempels.</b> Wanneer NightShift een waarschuwing geeft.</figcaption></figure>
+<figure><img width="1920" height="1290" loading="lazy" src="beelden/35-instellingen-04-lokale-api-en-service.webp" alt="Scherm: Lokale API en service"><figcaption><b>Lokale API en service.</b> Voor scripts, en om de service te stoppen.</figcaption></figure>
+
+</main>
+</div>
+</body>
+</html>

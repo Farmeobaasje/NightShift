@@ -1,0 +1,58 @@
+{
+  "nsboot": 1,
+  "name": "Nieuwe Astro-website (sjabloon)",
+  "description": "Begint vanaf nul: maakt een Astro-project met de officiële create-astro en bouwt daarna pagina's per sessie. Pas naam, bronmap, doel en sessies aan.",
+  "project": {
+    "source": "E:\\Projects\\nieuwe-website",
+    "preset": "static-site"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "npm create astro@latest . -- --template minimal --no-install --no-git --yes",
+      "timeout": 900
+    },
+    "qa": {
+      "routes": [
+        "/",
+        "/over/",
+        "/contact/"
+      ]
+    }
+  },
+  "goal": "Bouw een snelle, toegankelijke website in het Nederlands met een homepagina, een over-pagina en een contactpagina. Eén gedeelde layout met navigatie, eigen title en meta description per pagina, mobiel zonder horizontale overflow.",
+  "agent": {
+    "model": "qwen3.5:9b",
+    "num_ctx": 65536,
+    "actions": 60,
+    "auto_compact": 80,
+    "hours": 8,
+    "cycles": 0
+  },
+  "sessions": [
+    {
+      "name": "Layout en homepagina",
+      "goal": "Maak src/layouts/Base.astro met navigatie en gebruik die op de homepagina.",
+      "criteria": [
+        "route /",
+        "qa",
+        "contains src/layouts/* :: <nav"
+      ]
+    },
+    {
+      "name": "Over en contact",
+      "goal": "Voeg /over/ en /contact/ toe met echte inhoud (geen lorem ipsum).",
+      "criteria": [
+        "route /over/",
+        "route /contact/",
+        "qa",
+        "notcontains src/** :: (?i)lorem ipsum"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "name": "Donker thema",
+      "goal_append": "Gebruik een donker kleurenschema met hoog contrast."
+    }
+  ]
+}

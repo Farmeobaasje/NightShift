@@ -1,0 +1,55 @@
+{
+  "nsboot": 1,
+  "name": "Nieuwe .NET-web-API (sjabloon)",
+  "description": "ASP.NET Core minimal API met xUnit-tests, vanaf nul via dotnet new.",
+  "project": {
+    "source": "E:\\Projects\\nieuwe-dotnet-api",
+    "preset": "dotnet"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "dotnet new sln -n App && dotnet new webapi -n Api -o Api --no-https && dotnet new xunit -n Api.Tests -o Api.Tests && dotnet sln add Api Api.Tests && dotnet add Api.Tests reference Api",
+      "timeout": 1200
+    },
+    "server": {
+      "start": "dotnet run --project Api --urls http://0.0.0.0:5080",
+      "port": 5080,
+      "ready": "/health",
+      "timeout": 180
+    },
+    "qa": {
+      "mode": "server",
+      "routes": [],
+      "html_checks": false,
+      "crawl": false
+    },
+    "http": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": 200
+      }
+    ]
+  },
+  "goal": "Bouw een web-API voor producten (GET/POST /products, GET /products/{id}) met validatie, een /health-endpoint en xUnit-tests voor de logica.",
+  "agent": {
+    "model": "qwen3.5:9b",
+    "num_ctx": 65536,
+    "actions": 60,
+    "auto_compact": 80,
+    "hours": 8,
+    "cycles": 0
+  },
+  "sessions": [
+    {
+      "name": "Health en producten",
+      "goal": "Voeg /health en de product-endpoints toe, met tests in Api.Tests.",
+      "criteria": [
+        "check build",
+        "test",
+        "http GET /health 200",
+        "http GET /products 200"
+      ]
+    }
+  ]
+}

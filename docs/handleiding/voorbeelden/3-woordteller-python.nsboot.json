@@ -1,0 +1,37 @@
+{
+  "nsboot": 1,
+  "name": "Woordteller voor tekstbestanden",
+  "project": {
+    "preset": "python"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "touch woordteller.py"
+    },
+    "tests": [
+      {
+        "id": "test",
+        "kind": "test",
+        "command": "python -m unittest -v test_woordteller",
+        "timeout": 120
+      }
+    ]
+  },
+  "goal": "Maak woordteller.py als CLI die een UTF-8-bestand leest en het aantal woorden print. Schrijf unittests voor lege tekst en meerdere regels. Zet de tests in test_woordteller.py.",
+  "agent": {
+    "hours": 1,
+    "cycles": 5
+  },
+  "sessions": [
+    {
+      "name": "Woordteller voor tekstbestanden",
+      "goal": "Maak woordteller.py als CLI die een UTF-8-bestand leest en het aantal woorden print. Schrijf unittests voor lege tekst en meerdere regels. Zet de tests in test_woordteller.py.",
+      "criteria": [
+        "file woordteller.py",
+        "file test_woordteller.py",
+        "test"
+      ]
+    }
+  ],
+  "description": "Een klein hulpprogramma in Python, zonder scherm."
+}

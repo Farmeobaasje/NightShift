@@ -1,0 +1,27 @@
+# Dependencies and builds
+node_modules/
+mission-control/dist/
+__pycache__/
+*.pyc
+
+# Created by an installation or a run: never commit
+paths.json
+settings.json
+api-token.txt
+service.json
+queue.json
+nightshift-ui.json
+health-thresholds.json
+intelligence-data/
+Runs/
+DeletedRuns/
+*.sqlite3
+*.log
+.env
+.env.*
+
+# Editors and Windows
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

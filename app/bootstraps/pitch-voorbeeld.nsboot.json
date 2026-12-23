@@ -1,0 +1,67 @@
+{
+  "nsboot": 1,
+  "name": "Leesplank",
+  "description": "Voorbeeld van pitch naar drie toetsbare mijlpalen voor een lokale webapp.",
+  "project": {
+    "preset": "static-html"
+  },
+  "profile": {
+    "scaffold": {
+      "command": "mkdir -p src tests"
+    },
+    "qa": {
+      "mode": "static",
+      "output": ".",
+      "routes": [
+        "/"
+      ]
+    },
+    "tests": [
+      {
+        "id": "test",
+        "kind": "test",
+        "command": "node --test tests/*.test.mjs",
+        "timeout": 60
+      }
+    ]
+  },
+  "agent": {
+    "hours": 2,
+    "cycles": 8,
+    "actions": 20
+  },
+  "goal": "Bouw een persoonlijke Nederlandstalige leeslijst voor iemand die tijdens het lezen een volgend boek wil onthouden. De bezoeker kan vanaf de startpagina een titel bewaren, een boek als gelezen markeren en de lijst na herladen terugzien. Houd de eerste versie lokaal en bruikbaar zonder account of externe diensten. Gebruik eenvoudige HTML, CSS en JavaScript. Bewaar gegevens in localStorage. Maak opslaan en het wijzigen van de leesstatus toetsbaar met de ingebouwde Node-testrunner. Gebruik toetsenbordbediening, zichtbare focus en leesbare terugkoppeling bij ongeldige invoer. Lever vanaf de eerste mijlpaal een werkende pagina op.",
+  "sessions": [
+    {
+      "name": "Eerste boek toevoegen",
+      "goal": "Lever index.html met een zichtbare hoofdtitel, een gelabeld invoerveld en een knop Toevoegen. Toon bij de eerste start een lege lijst met een uitnodiging. Een titel met alleen spaties geeft een leesbare fout. Een geldige titel verschijnt direct in de lijst. Schrijf tests voor beide invoergevallen.",
+      "criteria": [
+        "route /",
+        "dom / :: form",
+        "dom / :: input[name=titel]",
+        "test",
+        "model: Een geldige titel verschijnt na verzenden in de lijst en een lege titel geeft zichtbare feedback."
+      ]
+    },
+    {
+      "name": "Leeslijst bewaren",
+      "goal": "Laat de bezoeker een afzonderlijk boek markeren als gelezen en terugzetten naar Te lezen. Bewaar titels en statussen na elke wijziging. Herstel een ontbrekende of onleesbare lokale opslag met een bruikbare lege lijst. Test een opslag-en-herstelronde met twee boeken met verschillende statussen.",
+      "criteria": [
+        "qa",
+        "test",
+        "model: Na herladen behouden twee boeken ieder hun eigen titel en leesstatus."
+      ]
+    },
+    {
+      "name": "Zelf uitproberen",
+      "goal": "Loop met alleen het toetsenbord toevoegen en markeren door. Controleer op smal scherm of de knoppen bereikbaar zijn. Noteer in PROEF.md een korte proef met verwachte uitkomst en de werkelijk uitgevoerde controles. Laat de eigenaar het resultaat in de preview beoordelen.",
+      "approval": true,
+      "criteria": [
+        "qa",
+        "test",
+        "file PROEF.md",
+        "model: Toevoegen en markeren zijn met het toetsenbord bereikbaar met zichtbare focus."
+      ]
+    }
+  ]
+}
